@@ -22,6 +22,7 @@ public class EventDetailsActivity extends AppCompatActivity {
         TextView txtDate = findViewById(R.id.txtDetailDate);
         TextView txtTime = findViewById(R.id.txtDetailTime);
         TextView txtLocation = findViewById(R.id.txtDetailLocation);
+        TextView txtDetails = findViewById(R.id.txtEventDetails);
 
         // Receive event information
         Intent intent = getIntent();
@@ -31,6 +32,7 @@ public class EventDetailsActivity extends AppCompatActivity {
         txtDate.setText(intent.getStringExtra("eventDate"));
         txtTime.setText(intent.getStringExtra("eventTime"));
         txtLocation.setText(intent.getStringExtra("eventLocation"));
+        txtDetails.setText(intent.getStringExtra("eventDetails"));
 
     }
 }
