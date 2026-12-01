@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Basic Colors -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- STIvent Brand Colors -->
+    <color name="navy_blue">#102B5C</color>
+    <color name="dark_blue">#173B70</color>
+    <color name="golden_yellow">#FFC928</color>
+
+    <!-- Background Colors -->
+    <color name="background_light">#F4F6FC</color>
+    <color name="card_background">#FFFFFF</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#172B4D</color>
+    <color name="text_secondary">#667085</color>
+
+    <!-- Other Colors -->
+    <color name="border_light">#E5EAF4</color>
+    <color name="success_green">#198754</color>
+    <color name="danger_red">#DC3545</color>
+
+</resources>

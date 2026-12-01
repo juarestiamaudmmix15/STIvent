@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/rounded_card"
+    android:clickable="true"
+    android:focusable="true">
+
+    <TextView
+        android:id="@+id/txtEventName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="IT Week"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:textColor="@color/navy_blue"/>
+
+    <TextView
+        android:id="@+id/txtEventCategory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Academic"
+        android:textSize="14sp"
+        android:textColor="@color/text_secondary"
+        android:layout_marginTop="4dp"/>
+
+    <TextView
+        android:id="@+id/txtEventDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="December 10, 2026"
+        android:textSize="14sp"
+        android:textColor="@color/text_primary"
+        android:layout_marginTop="8dp"/>
+
+    <TextView
+        android:id="@+id/txtEventLocation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="STI Campus"
+        android:textSize="14sp"
+        android:textColor="@color/text_secondary"
+        android:layout_marginTop="4dp"/>
+
+</LinearLayout>

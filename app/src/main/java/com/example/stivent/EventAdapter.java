@@ -1,0 +1,74 @@
+package com.example.stivent;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import android.content.Intent;
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+import java.util.ArrayList;
+
+public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
+
+    private ArrayList<Event> eventList;
+
+    public EventAdapter(ArrayList<Event> eventList) {
+        this.eventList = eventList;
+    }
+
+    @NonNull
+    @Override
+    public EventViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.item_event, parent, false);
+
+        return new EventViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull EventViewHolder holder, int position) {
+
+        Event event = eventList.get(position);
+
+        holder.txtEventName.setText(event.getEventName());
+        holder.txtEventCategory.setText(event.getEventCategory());
+        holder.txtEventDate.setText(event.getEventDate());
+        holder.txtEventLocation.setText(event.getEventLocation());
+
+        holder.itemView.setOnClickListener(v -> {
+
+            Intent intent = new Intent(v.getContext(), EventDetailsActivity.class);
+
+            intent.putExtra("eventName", event.getEventName());
+            intent.putExtra("eventCategory", event.getEventCategory());
+            intent.putExtra("eventDate", event.getEventDate());
+            intent.putExtra("eventTime", event.getEventTime());
+            intent.putExtra("eventLocation", event.getEventLocation());
+
+            v.getContext().startActivity(intent);
+        });
+    }
+
+    @Override
+    public int getItemCount() {
+        return eventList.size();
+    }
+
+    public static class EventViewHolder extends RecyclerView.ViewHolder {
+
+        TextView txtEventName;
+        TextView txtEventCategory;
+        TextView txtEventDate;
+        TextView txtEventLocation;
+
+        public EventViewHolder(@NonNull View itemView) {
+            super(itemView);
+
+            txtEventName = itemView.findViewById(R.id.txtEventName);
+            txtEventCategory = itemView.findViewById(R.id.txtEventCategory);
+            txtEventDate = itemView.findViewById(R.id.txtEventDate);
+            txtEventLocation = itemView.findViewById(R.id.txtEventLocation);
+        }
+    }
+}
