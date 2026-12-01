@@ -75,7 +75,7 @@ public class EventsActivity extends AppCompatActivity {
         eventList.add(new Event(
                 "STIvent Launch",
                 "Social",
-                "December 1, 2026",
+                "December 8, 2026",
                 "School Gym",
                 "8:00am - 12:00nn"
         ));
@@ -83,7 +83,15 @@ public class EventsActivity extends AppCompatActivity {
         eventList.add(new Event(
                 "Tagisan ng Talino",
                 "Academic",
-                "December 12, 2026",
+                "January 14, 2027",
+                "School Gymnasium",
+                "9:00am - 5:00pm"
+        ));
+
+        eventList.add(new Event(
+                "Tagisan ng Sining",
+                "Academic",
+                "January 5&7, 2027",
                 "School Gymnasium",
                 "8:00am - 5:00pm"
         ));
@@ -91,9 +99,9 @@ public class EventsActivity extends AppCompatActivity {
         eventList.add(new Event(
                 "IT Seminar",
                 "Academic",
-                "December 15, 2026",
+                "December 11, 2026",
                 "School Gymnasium",
-                "1:00pm - 3:30pm"
+                "9:00am - 12:00pm"
         ));
 
         // Set up RecyclerView
