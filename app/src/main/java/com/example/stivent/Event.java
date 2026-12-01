@@ -8,17 +8,19 @@ public class Event {
     private String eventDate;
     private String eventLocation;
     private String eventTime;
+    private String eventDetails;
 
 
     public Event(String eventName, String eventCategory,
                  String eventDate, String eventLocation,
-                 String eventTime) {
+                 String eventTime, String eventDetails) {
 
         this.eventName = eventName;
         this.eventCategory = eventCategory;
         this.eventDate = eventDate;
         this.eventLocation = eventLocation;
         this.eventTime = eventTime;
+        this.eventDetails = eventDetails;
     }
 
     public String getEventName() {
@@ -38,6 +40,6 @@ public class Event {
     }
 
     public String getEventTime() {
-        return eventTime;
-    }
+        return eventTime; }
+    public String getEventDetails() { return eventDetails;}
 }

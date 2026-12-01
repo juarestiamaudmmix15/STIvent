@@ -45,31 +45,35 @@ public class EventsActivity extends AppCompatActivity {
                 "Sports",
                 "December 10, 2026",
                 "STI Campus",
-                "8:00am - 4:30pm"
+                "8:00am - 4:30pm",
+                "The STI Intramurals is a sports event that allows students to showcase their athletic abilities, teamwork, and sportsmanship through various competitions. It promotes physical fitness, camaraderie, and school spirit among students."
         ));
 
         eventList.add(new Event(
-                "IT Week",
+                "BSHM Seminar",
                 "Academic",
                 "December 15, 2026",
                 "STI Campus",
-                "9:00am - 11:30am"
+                "9:00am - 11:30am",
+                "The BSHM Seminar provides Hospitality Management students with valuable knowledge and insights about the hospitality and tourism industry. It aims to enhance their professional skills and prepare them for future career opportunities."
         ));
 
         eventList.add(new Event(
-                "Christmas Party",
+                "Teacher's Party",
                 "Social",
                 "December 20, 2026",
                 "STI Campus",
-                "7:00am - 11:30am"
+                "7:00am - 11:30am",
+                "The Teacher's Party is a special celebration organized to recognize and appreciate the dedication and hard work of teachers. It promotes friendship, unity, and stronger relationships among faculty members and staff."
         ));
 
         eventList.add(new Event(
-                "Junior HighSchool Activity",
+                "Junior HighSchool Activity Program",
                 "Social",
                 "December 5, 2026",
                 "School Auditorium",
-                "9:00am - 12:00nn"
+                "9:00am - 12:00nn",
+                "The Junior High School Activity Program provides students with opportunities to participate in educational, recreational, and interactive activities. It encourages creativity, confidence, teamwork, and active student participation."
         ));
 
         eventList.add(new Event(
@@ -77,15 +81,26 @@ public class EventsActivity extends AppCompatActivity {
                 "Social",
                 "December 1, 2026",
                 "School Gym",
-                "8:00am - 12:00nn"
+                "8:00am - 12:00nn",
+                "The STIvent Mock-up Application Launch introduces a proposed digital application designed to make school event information more accessible and organized. It showcases the application's features and demonstrates how technology can improve event management and communication within the STI community."
         ));
 
         eventList.add(new Event(
                 "Tagisan ng Talino",
                 "Academic",
-                "December 12, 2026",
+                "January 14, 2027",
                 "School Gymnasium",
-                "8:00am - 5:00pm"
+                "8:00am - 5:00pm",
+                "Tagisan ng Talino is an academic competition that challenges students to demonstrate their knowledge, intelligence, and critical-thinking skills. It promotes academic excellence, confidence, and healthy competition among participants."
+        ));
+
+        eventList.add(new Event(
+                "Tagisan ng Sining",
+                "Academic",
+                "January 5 & 7, 2027",
+                "School Gymnasium",
+                "9:00am - 5:00pm",
+                "Tagisan ng Sining is an artistic competition that allows students to showcase their creativity, imagination, and artistic talents. It encourages self-expression, appreciation of the arts, and recognition of students' creative abilities."
         ));
 
         eventList.add(new Event(
@@ -93,7 +108,8 @@ public class EventsActivity extends AppCompatActivity {
                 "Academic",
                 "December 15, 2026",
                 "School Gymnasium",
-                "1:00pm - 3:30pm"
+                "1:00pm - 3:30pm",
+                "The IT Seminar provides Information Technology students with additional knowledge about technological advancements, innovations, and industry trends. It aims to enhance their technical skills and prepare them for future opportunities in the IT industry."
         ));
 
         // Set up RecyclerView

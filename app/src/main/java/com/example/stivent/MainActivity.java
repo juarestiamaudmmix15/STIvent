@@ -16,6 +16,7 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.navEvents).setAlpha(0.5f);
         findViewById(R.id.navAbout).setAlpha(0.5f);
 
+
         findViewById(R.id.navHome).setOnClickListener(v -> {
         });
 
@@ -28,6 +29,7 @@ public class MainActivity extends AppCompatActivity {
             Intent intent = new Intent(MainActivity.this, AboutActivity.class);
             startActivity(intent);
         });
+
     }
 }
 
