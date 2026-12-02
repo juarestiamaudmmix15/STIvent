@@ -6,8 +6,15 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.Arrays;
-
 import android.content.Intent;
+import android.text.Editable;
+import android.text.TextWatcher;
+import java.util.Locale;
+import android.widget.ArrayAdapter;
+import android.widget.EditText;
+import android.widget.Spinner;
+import android.view.View;
+import android.widget.AdapterView;
 
 public class EventsActivity extends AppCompatActivity {
 
@@ -15,7 +22,54 @@ public class EventsActivity extends AppCompatActivity {
     EventAdapter eventAdapter;
     ArrayList<Event> eventList;
 
-private ArrayList<String> allLevels() {
+    EditText editSearch;
+    Spinner spinnerSchoolLevel;
+    Spinner spinnerProgram;
+
+    String selectedLevel = "All Levels";
+    String selectedProgram = "All Strands / Courses";
+    String searchText = "";
+
+    String[] schoolLevels = {
+            "All Levels",
+            "Junior High School",
+            "Senior High School",
+            "College"
+    };
+
+    String[] shsPrograms = {
+            "All Strands",
+            "Hospitality and Tourism - Culinary Arts (HTCUA)",
+            "Hospitality and Tourism - Tourism Operations (HTTO)",
+            "Arts, Social Sciences, and Humanities (ASSH)",
+            "Business and Entrepreneurship (B&E)",
+            "Science, Technology, Engineering, and Mathematics - Engineering, Technology, and Mathematics (STEM-ETM)",
+            "ICT Support and Computer Programming Technologies (ICT-SCPT)"
+    };
+
+    String[] collegePrograms = {
+            "All Courses",
+            "Bachelor of Science in Computer Science (BSCS)",
+            "Bachelor of Science in Information Technology (BSIT)",
+            "Bachelor of Science in Accounting Information System (BSAIS)",
+            "Bachelor of Science in Accountancy (BSA)",
+            "Bachelor of Science in Hospitality Management (BSHM)",
+            "Bachelor of Science in Tourism Management (BSTM)",
+            "Bachelor of Science in Naval Architecture and Marine Engineering (BSNAME)",
+            "Bachelor of Science in Marine Engineering (BSMarE)",
+            "Bachelor of Science in Marine Transportation (BSMT)"
+    };
+
+    String[] generalPrograms = {
+            "All Strands / Courses"
+    };
+
+    String[] jhsPrograms = {
+            "Not applicable"
+    };    
+
+
+   private ArrayList<String> allLevels() {
         return new ArrayList<>(Arrays.asList(
                 "Junior High School",
                 "Senior High School",
@@ -60,6 +114,9 @@ private ArrayList<String> allLevels() {
         });
 
         recyclerView = findViewById(R.id.recyclerView);
+        editSearch = findViewById(R.id.editSearch);
+        spinnerSchoolLevel = findViewById(R.id.spinnerSchoolLevel);
+        spinnerProgram = findViewById(R.id.spinnerProgram);
 
         eventList = new ArrayList<>();
         eventList.add(new Event(
@@ -145,5 +202,176 @@ private ArrayList<String> allLevels() {
       
         eventAdapter = new EventAdapter(eventList);
         recyclerView.setAdapter(eventAdapter);
+
+
+        ArrayAdapter<String> levelAdapter = new ArrayAdapter<>(
+               this,           android.R.layout.simple_spinner_item,
+                schoolLevels
+        );
+
+        levelAdapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
+        );
+
+        spinnerSchoolLevel.setAdapter(levelAdapter);
+
+        updateProgramOptions();
+
+spinnerSchoolLevel.setOnItemSelectedListener(
+                new AdapterView.OnItemSelectedListener() {
+
+                    @Override
+                    public void onItemSelected(
+                            AdapterView<?> parent,
+                            View view,
+                            int position,
+                            long id) {
+
+                        selectedLevel = schoolLevels[position];
+                        updateProgramOptions();
+                        filterEvents();
+                    }
+
+@Override
+                    public void onNothingSelected(AdapterView<?> parent) {
+                    }
+                }
+        );
+
+        spinnerProgram.setOnItemSelectedListener(
+                new AdapterView.OnItemSelectedListener() {
+
+@Override
+                    public void onItemSelected(
+                            AdapterView<?> parent,
+                            View view,
+                            int position,
+                            long id) {
+
+                        selectedProgram = parent.getItemAtPosition(position).toString();
+                        filterEvents();
+                    }
+
+@Override
+                    public void onNothingSelected(AdapterView<?> parent) {
+                    }
+                }
+        );
+
+        editSearch.addTextChangedListener(new TextWatcher() {
+
+@Override
+            public void beforeTextChanged(
+                    CharSequence s,
+                    int start,
+                    int count,
+                    int after) {
+            }
+
+            @Override
+            public void onTextChanged(
+                    CharSequence s,
+                    int start,
+                    int before,
+                    int count) {
+
+                searchText = s.toString();
+                filterEvents();
+            }
+
+@Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
+        filterEvents();
+    }
+
+    private void updateProgramOptions() {
+
+        String[] programs;
+
+       if (selectedLevel.equals("Senior High School")) {
+            programs = shsPrograms;
+        } else if (selectedLevel.equals("College")) {
+            programs = collegePrograms;
+        } else if (selectedLevel.equals("Junior High School")) {
+            programs = jhsPrograms;
+        } else {
+            programs = generalPrograms;
+        }
+
+        ArrayAdapter<String> programAdapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_spinner_item,
+                programs
+        );
+
+programAdapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
+        );
+
+        spinnerProgram.setAdapter(programAdapter);
+        selectedProgram = programs[0];
+    }
+
+    private void filterEvents() {
+
+        ArrayList<Event> filteredList = new ArrayList<>();
+
+for (Event event : eventList) {
+
+            boolean matchesLevel =
+                    selectedLevel.equals("All Levels")
+                     event.getTargetLevels().contains(selectedLevel);
+
+            boolean matchesProgram = true;
+
+if (selectedLevel.equals("Senior High School")
+                    && !selectedProgram.equals("All Strands")) {
+
+                String programCode = getProgramCode(selectedProgram);
+
+                matchesProgram =
+                        event.getTargetPrograms().isEmpty()
+                         event.getTargetPrograms().contains(programCode);
+            }
+
+if (selectedLevel.equals("College")
+                    && !selectedProgram.equals("All Courses")) {
+
+                String programCode = getProgramCode(selectedProgram);
+
+                matchesProgram =
+                        event.getTargetPrograms().isEmpty()
+                         event.getTargetPrograms().contains(programCode);
+            }
+
+boolean matchesSearch =
+                    event.getEventName().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
+                     event.getEventCategory().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
+                     event.getEventDate().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
+                     event.getEventLocation().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
+                     event.getEventDetails().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT));
+
+if (matchesLevel && matchesProgram && matchesSearch) {
+                filteredList.add(event);
+            }
+        }
+
+        eventAdapter.updateList(filteredList);
+    }
+
+    private String getProgramCode(String programName) {
+
+        int start = programName.lastIndexOf("(");
+        int end = programName.lastIndexOf(")");
+
+        if (start >= 0 && end > start) {
+            return programName.substring(start + 1, end);
+        }
+
+        return "";
+
     }
 }
