@@ -322,8 +322,8 @@ programAdapter.setDropDownViewResource(
 for (Event event : eventList) {
 
             boolean matchesLevel =
-                    selectedLevel.equals("All Levels")
-                     event.getTargetLevels().contains(selectedLevel);
+        selectedLevel.equals("All Levels")
+        || event.getTargetLevels().contains(selectedLevel);
 
             boolean matchesProgram = true;
 
@@ -333,8 +333,8 @@ if (selectedLevel.equals("Senior High School")
                 String programCode = getProgramCode(selectedProgram);
 
                 matchesProgram =
-                        event.getTargetPrograms().isEmpty()
-                         event.getTargetPrograms().contains(programCode);
+        event.getTargetPrograms().isEmpty()
+        || event.getTargetPrograms().contains(programCode);
             }
 
 if (selectedLevel.equals("College")
@@ -348,11 +348,11 @@ if (selectedLevel.equals("College")
             }
 
 boolean matchesSearch =
-                    event.getEventName().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
-                     event.getEventCategory().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
-                     event.getEventDate().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
-                     event.getEventLocation().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
-                     event.getEventDetails().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT));
+        event.getEventName().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
+        || event.getEventCategory().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
+        || event.getEventDate().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
+        || event.getEventLocation().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
+        || event.getEventDetails().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT));
 
 if (matchesLevel && matchesProgram && matchesSearch) {
                 filteredList.add(event);
