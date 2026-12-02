@@ -18,7 +18,7 @@ public class EventsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_events);
 
-        findViewById(R.id.navEvents).setAlpha(1.0f);
+        findViewById(R.id.navEven   ts).setAlpha(1.0f);
         findViewById(R.id.navHome).setAlpha(0.5f);
         findViewById(R.id.navAbout).setAlpha(0.5f);
 
