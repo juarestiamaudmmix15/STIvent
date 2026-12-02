@@ -1,4 +1,3 @@
-
 package com.example.stivent;
 
 public class Event {
@@ -52,15 +51,11 @@ public class Event {
         return eventDetails;
     }
         return eventTime;
-    }
-    public String getEventDetails() {
-        return eventDetails;}
-    }
-   public ArrayList<String> getTargetLevels() {
-        return targetLevels;
-    }
- public ArrayList<String> getTargetPrograms() {
-        return targetPrograms;
-    }
 }
-
+public ArrayList<String> getTargetLevels() {
+    return targetLevels;
+}
+public ArrayList<String> getTargetPrograms() {
+    return targetPrograms;
+}
+}
