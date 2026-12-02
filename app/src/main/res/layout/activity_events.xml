@@ -13,6 +13,16 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="#ADD8E6">
+    android:background="#ADD8E6">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="20dp">
+
 
     <TextView
         android:layout_width="wrap_content"
@@ -32,6 +42,45 @@
         android:text="Discover what's happening at STI!"
         android:textSize="12sp"
         android:layout_marginTop="6dp"/>
+
+    <EditText
+            android:id="@+id/editSearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Search events..."
+            android:inputType="text"
+            android:singleLine="true"
+            android:layout_marginTop="20dp"
+            android:padding="12dp"
+            android:background="@android:drawable/edit_text"/>
+
+     <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="School Level"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginTop="12dp"/>
+
+     <Spinner
+            android:id="@+id/spinnerSchoolLevel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"/>
+
+     <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Strand / Course"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:layout_marginTop="8dp"/>
+
+     <Spinner
+            android:id="@+id/spinnerProgram"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"/>
 
     <TextView
         android:layout_width="wrap_content"
@@ -67,6 +116,10 @@
     <com.google.android.material.bottomnavigation.BottomNavigationView
 
         android:id="@+id/bottom_navigation"
+    </LinearLayout>
+
+    <include
+        layout="@layout/bottom_navigation"
         android:layout_width="match_parent"
         android:layout_height="120dp"
         android:background="@color/navy_blue"
@@ -80,6 +133,8 @@
         app:layout_constraintStart_toStartOf="parent"
         app:menu="@menu/bottom_navigation"/>
 
+
+        android:layout_height="wrap_content"/>
 
 </LinearLayout>
 

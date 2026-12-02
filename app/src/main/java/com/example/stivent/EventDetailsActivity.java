@@ -20,6 +20,7 @@ public class EventDetailsActivity extends AppCompatActivity {
         TextView txtName = findViewById(R.id.txtDetailName);
         TextView txtCategory = findViewById(R.id.txtDetailCategory);
         TextView txtDate = findViewById(R.id.txtDetailDate);
+        TextView txtTime = findViewById(R.id.txtEventTime);
         TextView txtLocation = findViewById(R.id.txtDetailLocation);
         TextView txtTime = findViewById(R.id.txtDetailTime);
         TextView txtDetails = findViewById(R.id.txtDetailDetails);

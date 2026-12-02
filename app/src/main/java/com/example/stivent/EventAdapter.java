@@ -13,7 +13,13 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     private ArrayList<Event> eventList;
 
     public EventAdapter(ArrayList<Event> eventList) {
-        this.eventList = eventList;
+    this.eventList = new ArrayList<>(eventList);
+}
+
+    public void updateList(ArrayList<Event> newList) {
+        eventList.clear();
+        eventList.addAll(newList);
+        notifyDataSetChanged();
     }
 
     @NonNull
@@ -35,8 +41,6 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         holder.txtEventCategory.setText(event.getEventCategory());
         holder.txtEventDate.setText(event.getEventDate());
         holder.txtEventLocation.setText(event.getEventLocation());
-        holder.txtEventTime.setText(event.getEventTime());
-        holder.txtEventDetails.setText(event.getEventDetails());
 
         holder.itemView.setOnClickListener(v -> {
 
@@ -64,8 +68,7 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         TextView txtEventCategory;
         TextView txtEventDate;
         TextView txtEventLocation;
-        TextView txtEventTime;
-        TextView txtEventDetails;
+
 
 
 
@@ -78,6 +81,9 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
             txtEventLocation = itemView.findViewById(R.id.txtEventLocation);
             txtEventTime = itemView.findViewById(R.id.txtEventTime);
             txtEventDetails = itemView.findViewById(R.id.txtEventDetails);
+
+
+
         }
     }
 }
