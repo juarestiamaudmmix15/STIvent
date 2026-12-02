@@ -22,7 +22,6 @@ public class EventDetailsActivity extends AppCompatActivity {
         TextView txtDate = findViewById(R.id.txtDetailDate);
         TextView txtTime = findViewById(R.id.txtEventTime);
         TextView txtLocation = findViewById(R.id.txtDetailLocation);
-        TextView txtTime = findViewById(R.id.txtDetailTime);
         TextView txtDetails = findViewById(R.id.txtDetailDetails);
 
 

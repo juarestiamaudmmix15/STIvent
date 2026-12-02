@@ -351,8 +351,8 @@ if (selectedLevel.equals("College")
 
                 String programCode = getProgramCode(selectedProgram);
 
-                matchesProgram =
-                        event.getTargetPrograms().isEmpty()
+                         matchesProgram =
+                         event.getTargetPrograms().isEmpty();
                          event.getTargetPrograms().contains(programCode);
             }
 

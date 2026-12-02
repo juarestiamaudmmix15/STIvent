@@ -68,6 +68,8 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         TextView txtEventCategory;
         TextView txtEventDate;
         TextView txtEventLocation;
+        TextView txtEventTime;
+        TextView txtEventDetails;
 
 
 
