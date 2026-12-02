@@ -1,4 +1,3 @@
-
 package com.example.stivent;
 
 public class Event {
@@ -26,20 +25,18 @@ public class Event {
     public String getEventName() {
         return eventName;
     }
-
     public String getEventCategory() {
         return eventCategory;
     }
-
     public String getEventDate() {
         return eventDate;
     }
-
     public String getEventLocation() {
         return eventLocation;
     }
-
     public String getEventTime() {
         return eventTime; }
-    public String getEventDetails() { return eventDetails;}
+    public String getEventDetails() {
+        return eventDetails;
+    }
 }

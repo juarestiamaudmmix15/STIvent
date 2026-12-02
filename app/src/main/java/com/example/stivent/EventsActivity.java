@@ -1,11 +1,16 @@
 package com.example.stivent;
 
 import android.os.Bundle;
+
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import android.content.Intent;
+import android.widget.LinearLayout;
+
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class EventsActivity extends AppCompatActivity {
 
@@ -18,23 +23,27 @@ public class EventsActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_events);
 
-        findViewById(R.id.navEvents).setAlpha(1.0f);
-        findViewById(R.id.navHome).setAlpha(0.5f);
-        findViewById(R.id.navAbout).setAlpha(0.5f);
-
-        findViewById(R.id.navHome).setOnClickListener(v -> {
-            Intent intent = new Intent(EventsActivity.this, MainActivity.class);
-            startActivity(intent);
-            finish();
-        });
-
-        findViewById(R.id.navAbout).setOnClickListener(v -> {
-            Intent intent = new Intent(EventsActivity.this, AboutActivity.class);
-            startActivity(intent);
-            finish();
-        });
-
-        findViewById(R.id.navEvents).setOnClickListener(v -> {
+        BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
+        bottomNav.setSelectedItemId(R.id.nav_events);
+        bottomNav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+            //home
+            if (id == R.id.nav_events) {
+                return true;
+            } else if (id == R.id.nav_home) {
+                startActivity(new Intent(this, MainActivity.class));
+                overridePendingTransition(0, 0);
+                return true;
+            } else if (id == R.id.nav_events) {
+                startActivity(new Intent(this, EventsActivity.class));
+                overridePendingTransition(0, 0);
+                return true;
+            } else if (id == R.id.nav_about) {
+                startActivity(new Intent(this, AboutActivity.class));
+                overridePendingTransition(0, 0);
+                return true;
+            }
+            return false;
         });
 
         recyclerView = findViewById(R.id.recyclerView);

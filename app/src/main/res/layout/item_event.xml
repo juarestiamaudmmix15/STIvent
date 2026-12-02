@@ -47,4 +47,22 @@
         android:textColor="@color/text_secondary"
         android:layout_marginTop="4dp"/>
 
+    <TextView
+        android:id="@+id/txtEventTime"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="9:00am - 11:30am"
+        android:textSize="14sp"
+        android:textColor="@color/text_secondary"
+        android:layout_marginTop="4dp"/>
+
+    <TextView
+        android:id="@+id/txtEventDetails"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="The BSHM Seminar provides Hospitality Management students with valuable knowledge and insights about the hospitality and tourism industry. It aims to enhance their professional skills and prepare them for future career opportunities."
+        android:textSize="14sp"
+        android:textColor="@color/text_secondary"
+        android:layout_marginTop="4dp"/>
+
 </LinearLayout>

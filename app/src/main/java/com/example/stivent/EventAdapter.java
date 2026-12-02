@@ -45,8 +45,8 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
             intent.putExtra("eventName", event.getEventName());
             intent.putExtra("eventCategory", event.getEventCategory());
             intent.putExtra("eventDate", event.getEventDate());
-            intent.putExtra("eventTime", event.getEventTime());
             intent.putExtra("eventLocation", event.getEventLocation());
+            intent.putExtra("eventTime", event.getEventTime());
             intent.putExtra("eventDetails", event.getEventDetails());
 
             v.getContext().startActivity(intent);
@@ -68,6 +68,7 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         TextView txtEventDetails;
 
 
+
         public EventViewHolder(@NonNull View itemView) {
             super(itemView);
 
@@ -75,8 +76,8 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
             txtEventCategory = itemView.findViewById(R.id.txtEventCategory);
             txtEventDate = itemView.findViewById(R.id.txtEventDate);
             txtEventLocation = itemView.findViewById(R.id.txtEventLocation);
+            txtEventTime = itemView.findViewById(R.id.txtEventTime);
             txtEventDetails = itemView.findViewById(R.id.txtEventDetails);
-
         }
     }
 }
