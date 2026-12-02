@@ -13,8 +13,8 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     private ArrayList<Event> eventList;
 
     public EventAdapter(ArrayList<Event> eventList) {
-        this.eventList = eventList;
-    }
+    this.eventList = new ArrayList<>(eventList);
+}
 
     public void updateList(ArrayList<Event> newList) {
         eventList.clear();
