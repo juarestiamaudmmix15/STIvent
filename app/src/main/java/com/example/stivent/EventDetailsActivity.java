@@ -12,11 +12,11 @@ public class EventDetailsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_event_details);
+
         findViewById(R.id.btnBack).setOnClickListener(v -> {
             finish();
         });
 
-        // Connect XML TextViews
         TextView txtName = findViewById(R.id.txtDetailName);
         TextView txtCategory = findViewById(R.id.txtDetailCategory);
         TextView txtDate = findViewById(R.id.txtDetailDate);
@@ -24,15 +24,23 @@ public class EventDetailsActivity extends AppCompatActivity {
         TextView txtLocation = findViewById(R.id.txtDetailLocation);
         TextView txtDetails = findViewById(R.id.txtDetailDetails);
 
-
-        // Receive event information
         Intent intent = getIntent();
 
-        txtName.setText(intent.getStringExtra("eventName"));
-        txtCategory.setText(intent.getStringExtra("eventCategory"));
-        txtDate.setText(intent.getStringExtra("eventDate"));
-        txtLocation.setText(intent.getStringExtra("eventLocation"));
-        txtTime.setText(intent.getStringExtra("eventTime"));
-        txtDetails.setText(intent.getStringExtra("eventDetails"));
+        txtName.setText(getValue(intent, "eventName"));
+        txtCategory.setText(getValue(intent, "eventCategory"));
+        txtDate.setText(getValue(intent, "eventDate"));
+        txtTime.setText(getValue(intent, "eventTime"));
+        txtLocation.setText(getValue(intent, "eventLocation"));
+        txtDetails.setText(getValue(intent, "eventDetails"));
+    }
+
+    private String getValue(Intent intent, String key) {
+        String value = intent.getStringExtra(key);
+
+        if (value == null || value.trim().isEmpty()) {
+            return "Not specified";
+        }
+
+        return value;
     }
 }
