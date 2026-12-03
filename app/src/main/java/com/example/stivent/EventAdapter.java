@@ -1,11 +1,14 @@
 package com.example.stivent;
+
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import android.content.Intent;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
 import java.util.ArrayList;
 
 public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHolder> {
@@ -13,8 +16,8 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
     private ArrayList<Event> eventList;
 
     public EventAdapter(ArrayList<Event> eventList) {
-    this.eventList = new ArrayList<>(eventList);
-}
+        this.eventList = new ArrayList<>(eventList);
+    }
 
     public void updateList(ArrayList<Event> newList) {
         eventList.clear();
@@ -41,6 +44,8 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         holder.txtEventCategory.setText(event.getEventCategory());
         holder.txtEventDate.setText(event.getEventDate());
         holder.txtEventLocation.setText(event.getEventLocation());
+        holder.txtEventTime.setText(event.getEventTime());
+        holder.txtEventDetails.setText(event.getEventDetails());
 
         holder.itemView.setOnClickListener(v -> {
 
@@ -71,9 +76,6 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         TextView txtEventTime;
         TextView txtEventDetails;
 
-
-
-
         public EventViewHolder(@NonNull View itemView) {
             super(itemView);
 
@@ -83,9 +85,6 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
             txtEventLocation = itemView.findViewById(R.id.txtEventLocation);
             txtEventTime = itemView.findViewById(R.id.txtEventTime);
             txtEventDetails = itemView.findViewById(R.id.txtEventDetails);
-
-
-
         }
     }
 }
