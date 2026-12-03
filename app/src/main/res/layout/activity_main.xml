@@ -24,14 +24,13 @@
 
 
         <LinearLayout
-            android:layout_width="match_parent"
+            android:layout_width="390dp"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:background="@drawable/bg_header"
             android:padding="16dp"
-            android:elevation="4dp"
-            >
+            android:elevation="4dp">
 
 
             <LinearLayout
@@ -44,25 +43,25 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="STIvent"
+                    android:textColor="@color/white"
                     android:textSize="28sp"
-                    android:textStyle="bold"
-                    android:textColor="@color/white"/>
+                    android:textStyle="bold" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Student and Faculty Event Management System"
-                    android:textSize="12sp"
-                    android:textColor="#DCE6F7"/>
+                    android:textColor="#DCE6F7"
+                    android:textSize="12sp" />
 
             </LinearLayout>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:padding="8dp"
                 android:text="🔔"
-                android:textSize="26sp"
-                android:padding="8dp"/>
+                android:textSize="26sp" />
 
         </LinearLayout>
 

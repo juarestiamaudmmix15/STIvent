@@ -151,9 +151,9 @@ public class EventsActivity extends AppCompatActivity {
         ));
 
         eventList.add(new Event(
-                "Christmas Program",
+                "Teacher's Christmas Progeram",
                 "Social",
-                "December 20, 2026",
+                "December 19, 2026",
                 "STI Gymnasium",
                 "9:00am - 2:30pm",
                 "The christmas program is a special celebration organized to recognize and appreciate the dedication and hard work of teachers. It promotes friendship, unity, and stronger relationships among faculty members and staff.",
@@ -204,6 +204,30 @@ public class EventsActivity extends AppCompatActivity {
                 onlyLevel("College"),
                 onlyProgram("BSIT")
         ));
+
+        eventList.add(new Event(
+                "BSHM Christmas Dance Program",
+                "Social",
+                "January 6, 2027",
+                "School Gymnasium",
+                "1:00pm - 5:30pm",
+                "This event is for BSTM students that are expected to showcase their talent in dancing in the upcoming Christmas.",
+                onlyLevel("College"),
+                onlyProgram("BSTM")
+
+        ));
+
+        eventList.add(new Event(
+                "BSNAME Seminar",
+                "Academic",
+                "December 14, 2026",
+                "School Gymnasium",
+                "9:00am - 11:30am",
+                "This seminar will help students know the details of their upcoming training and course program for the upcoming year of 2027.",
+                onlyLevel("College"),
+                onlyProgram("BSNAME")
+        ));
+
 
         recyclerView.setLayoutManager(
                 new LinearLayoutManager(this)
