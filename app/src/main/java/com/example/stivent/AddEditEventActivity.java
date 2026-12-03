@@ -9,6 +9,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class AddEditEventActivity extends AppCompatActivity {
 
@@ -29,6 +30,14 @@ public class AddEditEventActivity extends AppCompatActivity {
     private DatabaseHelper databaseHelper;
 
     private int eventId = -1;
+
+    private final ArrayList<String> validLevels = new ArrayList<>(
+            Arrays.asList(
+                    "Junior High School",
+                    "Senior High School",
+                    "College"
+            )
+    );
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -127,6 +136,28 @@ public class AddEditEventActivity extends AppCompatActivity {
 
         ArrayList<String> targetLevels = splitList(levelsText);
         ArrayList<String> targetPrograms = splitList(programsText);
+
+        if (targetLevels.isEmpty()) {
+            Toast.makeText(
+                    this,
+                    "Please enter at least one valid school level.",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+            return;
+        }
+
+        for (String level : targetLevels) {
+            if (!validLevels.contains(level)) {
+                Toast.makeText(
+                        this,
+                        "Invalid school level: " + level,
+                        Toast.LENGTH_LONG
+                ).show();
+
+                return;
+            }
+        }
 
         Event event = new Event(
                 eventId,
