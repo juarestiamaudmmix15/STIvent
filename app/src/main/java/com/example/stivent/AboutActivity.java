@@ -31,7 +31,7 @@ public class AboutActivity extends AppCompatActivity {
                 startActivity(new Intent(this, EventsActivity.class));
                 overridePendingTransition(0, 0);
                 return true;
-            
+            }
             return false;
         });
     }
