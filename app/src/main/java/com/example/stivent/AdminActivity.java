@@ -52,8 +52,18 @@ public class AdminActivity extends AppCompatActivity {
 
         adapter = new AdminEventAdapter(
                 events,
-                event -> editEvent(event),
-                event -> deleteEvent(event)
+                new AdminEventAdapter.OnEventActionListener() {
+
+                    @Override
+                    public void onEdit(Event event) {
+                        editEvent(event);
+                    }
+
+                    @Override
+                    public void onDelete(Event event) {
+                        deleteEvent(event);
+                    }
+                }
         );
 
         recyclerAdminEvents.setAdapter(adapter);
