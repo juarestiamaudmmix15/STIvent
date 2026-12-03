@@ -1,26 +1,24 @@
 package com.example.stivent;
 
 import android.os.Bundle;
+import android.content.Intent;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.TextView;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.Arrays;
-import android.content.Intent;
-import android.widget.LinearLayout;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import android.text.Editable;
-import android.text.TextWatcher;
-import java.util.Locale;
-import android.widget.EditText;
-import android.widget.TextView;
-import android.view.LayoutInflater;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
-import android.view.View;
+
+import java.util.ArrayList;
+import java.util.Locale;
 
 public class EventsActivity extends AppCompatActivity {
 
@@ -32,6 +30,8 @@ public class EventsActivity extends AppCompatActivity {
     ChipGroup chipGroupLevel;
     ChipGroup chipGroupProgram;
     TextView txtCourseFull;
+
+    private DatabaseHelper databaseHelper;
 
     String selectedLevel = "All Levels";
     String selectedProgram = "All Strands / Courses";
@@ -75,48 +75,35 @@ public class EventsActivity extends AppCompatActivity {
             "Not applicable"
     };
 
-
-    private ArrayList<String> allLevels() {
-        return new ArrayList<>(Arrays.asList(
-                "Junior High School",
-                "Senior High School",
-                "College"
-        ));
-    }
-
-    private ArrayList<String> onlyLevel(String level) {
-        return new ArrayList<>(Arrays.asList(level));
-    }
-
-    private ArrayList<String> noProgramRestriction() {
-        return new ArrayList<>();
-    }
-
-    private ArrayList<String> onlyProgram(String program) {
-        return new ArrayList<>(Arrays.asList(program));
-    }
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_events);
 
-        BottomNavigationView bottomNav = findViewById(R.id.bottom_navigation);
+        databaseHelper = new DatabaseHelper(this);
+
+        BottomNavigationView bottomNav =
+                findViewById(R.id.bottom_navigation);
+
         bottomNav.setSelectedItemId(R.id.nav_events);
+
         bottomNav.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
-            //home
+
             if (id == R.id.nav_events) {
                 return true;
+
             } else if (id == R.id.nav_home) {
                 startActivity(new Intent(this, MainActivity.class));
                 overridePendingTransition(0, 0);
                 return true;
+
             } else if (id == R.id.nav_about) {
                 startActivity(new Intent(this, AboutActivity.class));
                 overridePendingTransition(0, 0);
                 return true;
             }
+
             return false;
         });
 
@@ -127,106 +114,6 @@ public class EventsActivity extends AppCompatActivity {
         txtCourseFull = findViewById(R.id.txtCourseFull);
 
         eventList = new ArrayList<>();
-        eventList.add(new Event(
-                "STI Intramurals",
-                "Sports",
-                "December 10, 2026",
-                "STI Campus",
-                "8:00am - 4:30pm",
-                "The STI Intramurals is a sports event that allows students to showcase their athletic abilities, teamwork, and sportsmanship through various competitions. It promotes physical fitness, camaraderie, and school spirit among students.",
-                allLevels(),
-                noProgramRestriction()
-        ));
-
-        eventList.add(new Event(
-                "BSHM Seminar",
-                "Academic",
-                "December 15, 2026",
-                "STI Campus",
-                "9:00am - 11:30am",
-                "The BSHM Seminar provides Hospitality Management students with valuable knowledge and insights about the hospitality and tourism industry. It aims to enhance their professional skills and prepare them for future career opportunities.",
-                onlyLevel("College"),
-                onlyProgram("BSHM")
-        ));
-
-        eventList.add(new Event(
-                "Teacher's Christmas Program",
-                "Social",
-                "December 19, 2026",
-                "STI Gymnasium",
-                "9:00am - 2:30pm",
-                "The christmas program is a special celebration organized to recognize and appreciate the dedication and hard work of teachers. It promotes friendship, unity, and stronger relationships among faculty members and staff.",
-                allLevels(),
-                noProgramRestriction()
-        ));
-
-        eventList.add(new Event(
-                "Junior High School Activity",
-                "Social",
-                "December 5, 2026",
-                "School Auditorium",
-                "9:00am - 12:00nn",
-                "The Junior High School Activity Program provides students with opportunities to participate in educational, recreational, and interactive activities. It encourages creativity, confidence, teamwork, and active student participation.",
-                onlyLevel("Junior High School"),
-                noProgramRestriction()
-        ));
-
-        eventList.add(new Event(
-                "STIvent Launch",
-                "Social",
-                "December 1, 2026",
-                "School Gym",
-                "8:00am - 12:00nn",
-                "The STIvent Mock-up Application Launch introduces a proposed digital application designed to make school event information more accessible and organized. It showcases the application's features and demonstrates how technology can improve event management and communication within the STI community.",
-                allLevels(),
-                noProgramRestriction()
-        ));
-
-        eventList.add(new Event(
-                "Tagisan ng Talino",
-                "Academic",
-                "December 12, 2026",
-                "School Gymnasium",
-                "8:00am - 5:00pm",
-                "Tagisan ng Talino is an academic competition that challenges students to demonstrate their knowledge, intelligence, and critical-thinking skills. It promotes academic excellence, confidence, and healthy competition among participants.",
-                allLevels(),
-                noProgramRestriction()
-        ));
-
-        eventList.add(new Event(
-                "IT Seminar",
-                "Academic",
-                "December 15, 2026",
-                "School Gymnasium",
-                "1:00pm - 3:30pm",
-                "The IT Seminar provides Information Technology students with additional knowledge about technological advancements, innovations, and industry trends. It aims to enhance their technical skills and prepare them for future opportunities in the IT industry.",
-                onlyLevel("College"),
-                onlyProgram("BSIT")
-        ));
-
-        eventList.add(new Event(
-                "BSTM Christmas Dance Program",
-                "Social",
-                "January 6, 2027",
-                "School Gymnasium",
-                "1:00pm - 5:30pm",
-                "This event is for BSTM students that are expected to showcase their talent in dancing in the upcoming Christmas.",
-                onlyLevel("College"),
-                onlyProgram("BSTM")
-
-        ));
-
-        eventList.add(new Event(
-                "BSNAME Seminar",
-                "Academic",
-                "December 14, 2026",
-                "School Gymnasium",
-                "9:00am - 11:30am",
-                "This seminar will help students know the details of their upcoming training and course program for the upcoming year of 2027.",
-                onlyLevel("College"),
-                onlyProgram("BSNAME")
-        ));
-
 
         recyclerView.setLayoutManager(
                 new LinearLayoutManager(this)
@@ -234,7 +121,6 @@ public class EventsActivity extends AppCompatActivity {
 
         eventAdapter = new EventAdapter(eventList);
         recyclerView.setAdapter(eventAdapter);
-
 
         setupLevelChips();
 
@@ -264,28 +150,50 @@ public class EventsActivity extends AppCompatActivity {
             }
         });
 
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadEvents();
+    }
+
+    private void loadEvents() {
+
+        eventList.clear();
+
+        eventList.addAll(databaseHelper.getAllEvents());
+
         filterEvents();
     }
 
     private Chip createChip(ChipGroup parent, String label) {
+
         Chip chip = (Chip) LayoutInflater.from(this)
                 .inflate(R.layout.item_chip, parent, false);
+
         chip.setId(View.generateViewId());
         chip.setText(label);
+
         return chip;
     }
 
     private void setupLevelChips() {
 
         for (String level : schoolLevels) {
+
             Chip chip = createChip(chipGroupLevel, level);
+
             chip.setOnCheckedChangeListener((button, isChecked) -> {
+
                 if (isChecked) {
                     selectedLevel = level;
                     updateProgramOptions();
                     filterEvents();
                 }
+
             });
+
             chipGroupLevel.addView(chip);
         }
 
@@ -298,10 +206,13 @@ public class EventsActivity extends AppCompatActivity {
 
         if (selectedLevel.equals("Senior High School")) {
             programs = shsPrograms;
+
         } else if (selectedLevel.equals("College")) {
             programs = collegePrograms;
+
         } else if (selectedLevel.equals("Junior High School")) {
             programs = jhsPrograms;
+
         } else {
             programs = generalPrograms;
         }
@@ -309,29 +220,47 @@ public class EventsActivity extends AppCompatActivity {
         chipGroupProgram.removeAllViews();
 
         for (int i = 0; i < programs.length; i++) {
+
             String fullName = programs[i];
             String code = getProgramCode(fullName);
-            String label = (i == 0 || code.isEmpty()) ? fullName : code;
+
+            String label = (i == 0 || code.isEmpty())
+                    ? fullName
+                    : code;
 
             Chip chip = createChip(chipGroupProgram, label);
+
             chip.setOnCheckedChangeListener((button, isChecked) -> {
+
                 if (isChecked) {
                     selectedProgram = fullName;
-                    showFullCourseName(label.equals(fullName) ? "" : fullName);
+
+                    showFullCourseName(
+                            label.equals(fullName) ? "" : fullName
+                    );
+
                     filterEvents();
                 }
+
             });
+
             chipGroupProgram.addView(chip);
         }
 
         selectedProgram = programs[0];
+
         showFullCourseName("");
+
         ((Chip) chipGroupProgram.getChildAt(0)).setChecked(true);
     }
 
     private void showFullCourseName(String fullName) {
+
         txtCourseFull.setText(fullName);
-        txtCourseFull.setVisibility(fullName.isEmpty() ? View.GONE : View.VISIBLE);
+
+        txtCourseFull.setVisibility(
+                fullName.isEmpty() ? View.GONE : View.VISIBLE
+        );
     }
 
     private void filterEvents() {
@@ -367,11 +296,16 @@ public class EventsActivity extends AppCompatActivity {
             }
 
             boolean matchesSearch =
-                    event.getEventName().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
-                            || event.getEventCategory().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
-                            || event.getEventDate().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
-                            || event.getEventLocation().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
-                            || event.getEventDetails().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT));
+                    event.getEventName().toLowerCase(Locale.ROOT)
+                            .contains(searchText.toLowerCase(Locale.ROOT))
+                    || event.getEventCategory().toLowerCase(Locale.ROOT)
+                            .contains(searchText.toLowerCase(Locale.ROOT))
+                    || event.getEventDate().toLowerCase(Locale.ROOT)
+                            .contains(searchText.toLowerCase(Locale.ROOT))
+                    || event.getEventLocation().toLowerCase(Locale.ROOT)
+                            .contains(searchText.toLowerCase(Locale.ROOT))
+                    || event.getEventDetails().toLowerCase(Locale.ROOT)
+                            .contains(searchText.toLowerCase(Locale.ROOT));
 
             if (matchesLevel && matchesProgram && matchesSearch) {
                 filteredList.add(event);
@@ -391,6 +325,5 @@ public class EventsActivity extends AppCompatActivity {
         }
 
         return "";
-
     }
 }
