@@ -15,11 +15,12 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import android.text.Editable;
 import android.text.TextWatcher;
 import java.util.Locale;
-import android.widget.ArrayAdapter;
 import android.widget.EditText;
-import android.widget.Spinner;
+import android.widget.TextView;
+import android.view.LayoutInflater;
+import com.google.android.material.chip.Chip;
+import com.google.android.material.chip.ChipGroup;
 import android.view.View;
-import android.widget.AdapterView;
 
 public class EventsActivity extends AppCompatActivity {
 
@@ -28,8 +29,9 @@ public class EventsActivity extends AppCompatActivity {
     ArrayList<Event> eventList;
 
     EditText editSearch;
-    Spinner spinnerSchoolLevel;
-    Spinner spinnerProgram;
+    ChipGroup chipGroupLevel;
+    ChipGroup chipGroupProgram;
+    TextView txtCourseFull;
 
     String selectedLevel = "All Levels";
     String selectedProgram = "All Strands / Courses";
@@ -74,7 +76,7 @@ public class EventsActivity extends AppCompatActivity {
     };
 
 
-   private ArrayList<String> allLevels() {
+    private ArrayList<String> allLevels() {
         return new ArrayList<>(Arrays.asList(
                 "Junior High School",
                 "Senior High School",
@@ -110,10 +112,6 @@ public class EventsActivity extends AppCompatActivity {
                 startActivity(new Intent(this, MainActivity.class));
                 overridePendingTransition(0, 0);
                 return true;
-            } else if (id == R.id.nav_events) {
-                startActivity(new Intent(this, EventsActivity.class));
-                overridePendingTransition(0, 0);
-                return true;
             } else if (id == R.id.nav_about) {
                 startActivity(new Intent(this, AboutActivity.class));
                 overridePendingTransition(0, 0);
@@ -124,8 +122,9 @@ public class EventsActivity extends AppCompatActivity {
 
         recyclerView = findViewById(R.id.recyclerView);
         editSearch = findViewById(R.id.editSearch);
-        spinnerSchoolLevel = findViewById(R.id.spinnerSchoolLevel);
-        spinnerProgram = findViewById(R.id.spinnerProgram);
+        chipGroupLevel = findViewById(R.id.chipGroupLevel);
+        chipGroupProgram = findViewById(R.id.chipGroupProgram);
+        txtCourseFull = findViewById(R.id.txtCourseFull);
 
         eventList = new ArrayList<>();
         eventList.add(new Event(
@@ -151,7 +150,7 @@ public class EventsActivity extends AppCompatActivity {
         ));
 
         eventList.add(new Event(
-                "Teacher's Christmas Progeram",
+                "Teacher's Christmas Program",
                 "Social",
                 "December 19, 2026",
                 "STI Gymnasium",
@@ -162,7 +161,7 @@ public class EventsActivity extends AppCompatActivity {
         ));
 
         eventList.add(new Event(
-                "Junior HighSchool Activity",
+                "Junior High School Activity",
                 "Social",
                 "December 5, 2026",
                 "School Auditorium",
@@ -206,7 +205,7 @@ public class EventsActivity extends AppCompatActivity {
         ));
 
         eventList.add(new Event(
-                "BSHM Christmas Dance Program",
+                "BSTM Christmas Dance Program",
                 "Social",
                 "January 6, 2027",
                 "School Gymnasium",
@@ -237,63 +236,11 @@ public class EventsActivity extends AppCompatActivity {
         recyclerView.setAdapter(eventAdapter);
 
 
-        ArrayAdapter<String> levelAdapter = new ArrayAdapter<>(
-               this,           android.R.layout.simple_spinner_item,
-                schoolLevels
-        );
-
-        levelAdapter.setDropDownViewResource(
-                android.R.layout.simple_spinner_dropdown_item
-        );
-
-        spinnerSchoolLevel.setAdapter(levelAdapter);
-
-        updateProgramOptions();
-
-spinnerSchoolLevel.setOnItemSelectedListener(
-                new AdapterView.OnItemSelectedListener() {
-
-                    @Override
-                    public void onItemSelected(
-                            AdapterView<?> parent,
-                            View view,
-                            int position,
-                            long id) {
-
-                        selectedLevel = schoolLevels[position];
-                        updateProgramOptions();
-                        filterEvents();
-                    }
-
-@Override
-                    public void onNothingSelected(AdapterView<?> parent) {
-                    }
-                }
-        );
-
-        spinnerProgram.setOnItemSelectedListener(
-                new AdapterView.OnItemSelectedListener() {
-
-@Override
-                    public void onItemSelected(
-                            AdapterView<?> parent,
-                            View view,
-                            int position,
-                            long id) {
-
-                        selectedProgram = parent.getItemAtPosition(position).toString();
-                        filterEvents();
-                    }
-
-@Override
-                    public void onNothingSelected(AdapterView<?> parent) {
-                    }
-                }
-        );
+        setupLevelChips();
 
         editSearch.addTextChangedListener(new TextWatcher() {
 
-@Override
+            @Override
             public void beforeTextChanged(
                     CharSequence s,
                     int start,
@@ -312,7 +259,7 @@ spinnerSchoolLevel.setOnItemSelectedListener(
                 filterEvents();
             }
 
-@Override
+            @Override
             public void afterTextChanged(Editable s) {
             }
         });
@@ -320,11 +267,36 @@ spinnerSchoolLevel.setOnItemSelectedListener(
         filterEvents();
     }
 
+    private Chip createChip(ChipGroup parent, String label) {
+        Chip chip = (Chip) LayoutInflater.from(this)
+                .inflate(R.layout.item_chip, parent, false);
+        chip.setId(View.generateViewId());
+        chip.setText(label);
+        return chip;
+    }
+
+    private void setupLevelChips() {
+
+        for (String level : schoolLevels) {
+            Chip chip = createChip(chipGroupLevel, level);
+            chip.setOnCheckedChangeListener((button, isChecked) -> {
+                if (isChecked) {
+                    selectedLevel = level;
+                    updateProgramOptions();
+                    filterEvents();
+                }
+            });
+            chipGroupLevel.addView(chip);
+        }
+
+        ((Chip) chipGroupLevel.getChildAt(0)).setChecked(true);
+    }
+
     private void updateProgramOptions() {
 
         String[] programs;
 
-       if (selectedLevel.equals("Senior High School")) {
+        if (selectedLevel.equals("Senior High School")) {
             programs = shsPrograms;
         } else if (selectedLevel.equals("College")) {
             programs = collegePrograms;
@@ -334,60 +306,74 @@ spinnerSchoolLevel.setOnItemSelectedListener(
             programs = generalPrograms;
         }
 
-        ArrayAdapter<String> programAdapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_spinner_item,
-                programs
-        );
+        chipGroupProgram.removeAllViews();
 
-programAdapter.setDropDownViewResource(
-                android.R.layout.simple_spinner_dropdown_item
-        );
+        for (int i = 0; i < programs.length; i++) {
+            String fullName = programs[i];
+            String code = getProgramCode(fullName);
+            String label = (i == 0 || code.isEmpty()) ? fullName : code;
 
-        spinnerProgram.setAdapter(programAdapter);
+            Chip chip = createChip(chipGroupProgram, label);
+            chip.setOnCheckedChangeListener((button, isChecked) -> {
+                if (isChecked) {
+                    selectedProgram = fullName;
+                    showFullCourseName(label.equals(fullName) ? "" : fullName);
+                    filterEvents();
+                }
+            });
+            chipGroupProgram.addView(chip);
+        }
+
         selectedProgram = programs[0];
+        showFullCourseName("");
+        ((Chip) chipGroupProgram.getChildAt(0)).setChecked(true);
+    }
+
+    private void showFullCourseName(String fullName) {
+        txtCourseFull.setText(fullName);
+        txtCourseFull.setVisibility(fullName.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
     private void filterEvents() {
 
         ArrayList<Event> filteredList = new ArrayList<>();
 
-for (Event event : eventList) {
+        for (Event event : eventList) {
 
             boolean matchesLevel =
-        selectedLevel.equals("All Levels")
-        || event.getTargetLevels().contains(selectedLevel);
+                    selectedLevel.equals("All Levels")
+                            || event.getTargetLevels().contains(selectedLevel);
 
             boolean matchesProgram = true;
 
-if (selectedLevel.equals("Senior High School")
+            if (selectedLevel.equals("Senior High School")
                     && !selectedProgram.equals("All Strands")) {
 
                 String programCode = getProgramCode(selectedProgram);
 
                 matchesProgram =
-        event.getTargetPrograms().isEmpty()
-        || event.getTargetPrograms().contains(programCode);
+                        event.getTargetPrograms().isEmpty()
+                                || event.getTargetPrograms().contains(programCode);
             }
 
-if (selectedLevel.equals("College")
+            if (selectedLevel.equals("College")
                     && !selectedProgram.equals("All Courses")) {
 
                 String programCode = getProgramCode(selectedProgram);
 
-                         matchesProgram =
-                         event.getTargetPrograms().isEmpty();
-                         event.getTargetPrograms().contains(programCode);
+                matchesProgram =
+                        event.getTargetPrograms().isEmpty()
+                                || event.getTargetPrograms().contains(programCode);
             }
 
-boolean matchesSearch =
-        event.getEventName().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
-        || event.getEventCategory().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
-        || event.getEventDate().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
-        || event.getEventLocation().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
-        || event.getEventDetails().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT));
+            boolean matchesSearch =
+                    event.getEventName().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
+                            || event.getEventCategory().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
+                            || event.getEventDate().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
+                            || event.getEventLocation().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT))
+                            || event.getEventDetails().toLowerCase(Locale.ROOT).contains(searchText.toLowerCase(Locale.ROOT));
 
-if (matchesLevel && matchesProgram && matchesSearch) {
+            if (matchesLevel && matchesProgram && matchesSearch) {
                 filteredList.add(event);
             }
         }
