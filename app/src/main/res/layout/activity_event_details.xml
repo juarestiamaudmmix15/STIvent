@@ -5,19 +5,20 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/background_light">
+    android:background="@color/background_light"
+    android:padding="16dp">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="594dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:background="@drawable/rounded_card"
         android:orientation="vertical"
         android:padding="20dp">
 
         <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
+            android:layout_height="match_parent"
             android:fillViewport="true">
 
             <LinearLayout
@@ -30,19 +31,17 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:layout_marginStart="12dp"
+                    android:layout_marginBottom="24dp"
                     android:text="Event Details"
                     android:textColor="@color/navy_blue"
                     android:textSize="24sp"
                     android:textStyle="bold" />
-
 
                 <TextView
                     android:id="@+id/txtDetailName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="10dp"
-                    android:text="Event Name"
                     android:textColor="@color/navy_blue"
                     android:textSize="24sp"
                     android:textStyle="bold" />
@@ -54,7 +53,6 @@
                     android:layout_marginBottom="24dp"
                     android:background="@drawable/rounded_card"
                     android:padding="10dp"
-                    android:text="Category"
                     android:textColor="@color/navy_blue"
                     android:textSize="14sp" />
 
@@ -71,7 +69,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="20dp"
-                    android:text="Event Date"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp" />
 
@@ -88,7 +85,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="20dp"
-                    android:text="Event Location"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp" />
 
@@ -105,7 +101,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="20dp"
-                    android:text="Event Time"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp" />
 
@@ -122,7 +117,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="20dp"
-                    android:text="Event Details"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp" />
 
@@ -137,10 +131,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="15dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
         android:backgroundTint="@color/golden_yellow"
-        android:layout_gravity="center"
         android:elevation="3dp"
         android:text="Back"
         android:textAllCaps="false"
@@ -148,4 +139,3 @@
         android:textStyle="bold" />
 
 </LinearLayout>
-
