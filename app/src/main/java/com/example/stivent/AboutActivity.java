@@ -31,11 +31,7 @@ public class AboutActivity extends AppCompatActivity {
                 startActivity(new Intent(this, EventsActivity.class));
                 overridePendingTransition(0, 0);
                 return true;
-            } else if (id == R.id.nav_about) {
-                startActivity(new Intent(this, AboutActivity.class));
-                overridePendingTransition(0, 0);
-                return true;
-            }
+            
             return false;
         });
     }
