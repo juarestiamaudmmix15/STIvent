@@ -22,12 +22,4 @@
     <color name="border_light">#E5EAF4</color>
     <color name="success_green">#198754</color>
     <color name="danger_red">#DC3545</color>
-
-    <!-- Chip Colors -->
-    <color name="chip_text">#102B5C</color>
-    <color name="chip_bg">#E8EEF8</color>
-
-    <!-- Bottom Navigation -->
-    <color name="bg_bottom_nav">#FFFFFFFF</color>
-
 </resources>
