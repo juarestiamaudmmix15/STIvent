@@ -7,9 +7,7 @@
     android:orientation="vertical"
     android:padding="16dp"
     android:layout_marginBottom="12dp"
-    android:background="@drawable/rounded_card"
-    android:clickable="true"
-    android:focusable="true">
+    android:background="@drawable/rounded_card">
 
     <TextView
         android:id="@+id/txtEventName"
@@ -53,10 +51,14 @@
 
     <TextView
         android:id="@+id/txtEventDetails"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:text="View Event Details →"
         android:textSize="14sp"
-        android:textColor="@color/text_secondary"
-        android:layout_marginTop="4dp"/>
+        android:textStyle="bold"
+        android:textColor="@color/navy_blue"
+        android:layout_marginTop="12dp"
+        android:clickable="true"
+        android:focusable="true"/>
 
 </LinearLayout>

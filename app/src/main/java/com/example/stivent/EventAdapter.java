@@ -1,3 +1,4 @@
+
 package com.example.stivent;
 
 import android.view.LayoutInflater;
@@ -40,16 +41,23 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
 
         Event event = eventList.get(position);
 
+        // Display event preview information
         holder.txtEventName.setText(event.getEventName());
         holder.txtEventCategory.setText(event.getEventCategory());
         holder.txtEventDate.setText(event.getEventDate());
         holder.txtEventLocation.setText(event.getEventLocation());
         holder.txtEventTime.setText(event.getEventTime());
-        holder.txtEventDetails.setText(event.getEventDetails());
 
-        holder.itemView.setOnClickListener(v -> {
+        // Display button text instead of the full description
+        holder.txtEventDetails.setText("View Event Details →");
 
-            Intent intent = new Intent(v.getContext(), EventDetailsActivity.class);
+        // Open full details ONLY when View Event Details is clicked
+        holder.txtEventDetails.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    v.getContext(),
+                    EventDetailsActivity.class
+            );
 
             intent.putExtra("eventName", event.getEventName());
             intent.putExtra("eventCategory", event.getEventCategory());
@@ -88,3 +96,4 @@ public class EventAdapter extends RecyclerView.Adapter<EventAdapter.EventViewHol
         }
     }
 }
+
