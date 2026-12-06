@@ -53,10 +53,10 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // Database upgrades can be handled here in future versions.
+
     }
 
-    // Insert an event into SQLite
+
     private long insertEvent(SQLiteDatabase db, Event event) {
 
         ContentValues values = new ContentValues();
@@ -77,7 +77,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return db.insertOrThrow(TABLE_EVENTS, null, values);
     }
 
-    // Insert the nine original sample events
+
     private void insertSampleEvents(SQLiteDatabase db) {
 
         ArrayList<Event> sampleEvents = new ArrayList<>();
@@ -186,7 +186,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
-    // Retrieve all saved events
+
     public ArrayList<Event> getAllEvents() {
 
         ArrayList<Event> events = new ArrayList<>();
@@ -255,7 +255,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return events;
     }
 
-    // Add a new event
+
     public long addEvent(Event event) {
 
         SQLiteDatabase db = getWritableDatabase();
@@ -263,7 +263,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return insertEvent(db, event);
     }
 
-    // Update an existing event
+
     public boolean updateEvent(Event event) {
 
         SQLiteDatabase db = getWritableDatabase();
@@ -293,7 +293,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return rowsUpdated > 0;
     }
 
-    // Delete an event using its unique ID
+
     public boolean deleteEvent(int eventId) {
 
         SQLiteDatabase db = getWritableDatabase();
@@ -307,7 +307,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return rowsDeleted > 0;
     }
 
-    // Convert JSON text into an ArrayList
+
     private ArrayList<String> fromJson(String json) {
 
         ArrayList<String> list = new ArrayList<>();
@@ -326,7 +326,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return list;
     }
 
-    // Target level helpers
+
     private ArrayList<String> allLevels() {
         ArrayList<String> levels = new ArrayList<>();
         levels.add("Junior High School");
@@ -341,7 +341,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return levels;
     }
 
-    // Target program helpers
+
     private ArrayList<String> noProgramRestriction() {
         return new ArrayList<>();
     }

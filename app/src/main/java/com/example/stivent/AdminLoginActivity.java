@@ -47,6 +47,8 @@ public class AdminLoginActivity extends AppCompatActivity {
         if (username.equals(ADMIN_USERNAME)
                 && password.equals(ADMIN_PASSWORD)) {
 
+            SessionManager.loginAdmin();
+
             Toast.makeText(this,
                     "Login successful!",
                     Toast.LENGTH_SHORT).show();

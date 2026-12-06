@@ -11,7 +11,7 @@
         android:id="@+id/imgAdmin"
         android:layout_width="90dp"
         android:layout_height="90dp"
-        android:src="@drawable/ic_launcher_foreground"
+        android:src="@mipmap/ic_launcher"
         android:contentDescription="Admin icon"
         android:scaleType="fitCenter"
         app:layout_constraintTop_toTopOf="parent"

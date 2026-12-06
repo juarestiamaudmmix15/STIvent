@@ -18,14 +18,15 @@ public class MainActivity extends AppCompatActivity {
         Button btnAdminLogin = findViewById(R.id.btnAdminLogin);
 
         btnAdminLogin.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                    MainActivity.this,
-                    AdminLoginActivity.class
-            );
-            startActivity(intent);
+
+            Class<?> target = SessionManager.isAdminLoggedIn()
+                    ? AdminActivity.class
+                    : AdminLoginActivity.class;
+
+            startActivity(new Intent(MainActivity.this, target));
         });
 
-        // Bottom Navigation
+        //Bottom Nav
         BottomNavigationView bottomNav =
                 findViewById(R.id.bottom_navigation);
 
@@ -56,5 +57,14 @@ public class MainActivity extends AppCompatActivity {
 
             return false;
         });
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+
+        if (isFinishing() && isTaskRoot()) {
+            SessionManager.logoutAdmin();
+        }
     }
 }

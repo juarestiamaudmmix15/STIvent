@@ -15,6 +15,8 @@ public class AdminActivity extends AppCompatActivity {
 
     private RecyclerView recyclerAdminEvents;
     private Button btnAddEvent;
+    private Button btnBackAdmin;
+    private Button btnLogout;
     private DatabaseHelper databaseHelper;
     private AdminEventAdapter adapter;
 
@@ -25,12 +27,19 @@ public class AdminActivity extends AppCompatActivity {
 
         recyclerAdminEvents = findViewById(R.id.recyclerAdminEvents);
         btnAddEvent = findViewById(R.id.btnAddEvent);
+        btnBackAdmin = findViewById(R.id.btnBackAdmin);
+        btnLogout = findViewById(R.id.btnLogout);
 
         databaseHelper = new DatabaseHelper(this);
 
         recyclerAdminEvents.setLayoutManager(
                 new LinearLayoutManager(this)
         );
+
+        // Go back to the main page (stays logged in)
+        btnBackAdmin.setOnClickListener(v -> finish());
+
+        btnLogout.setOnClickListener(v -> confirmLogout());
 
         btnAddEvent.setOnClickListener(v -> {
             Intent intent = new Intent(
@@ -44,7 +53,33 @@ public class AdminActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+
+        // Safety check: no admin session, no admin panel
+        if (!SessionManager.isAdminLoggedIn()) {
+            finish();
+            return;
+        }
+
         loadEvents();
+    }
+
+    private void confirmLogout() {
+        new androidx.appcompat.app.AlertDialog.Builder(this)
+                .setTitle("Log Out")
+                .setMessage("Are you sure you want to log out?")
+                .setPositiveButton("Log Out", (dialog, which) -> {
+                    SessionManager.logoutAdmin();
+
+                    Toast.makeText(
+                            this,
+                            "Logged out successfully.",
+                            Toast.LENGTH_SHORT
+                    ).show();
+
+                    finish();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 
     private void loadEvents() {
