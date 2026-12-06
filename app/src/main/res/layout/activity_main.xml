@@ -5,27 +5,27 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_light">
+    android:background="#F4F6FC">
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:fillViewport="false"
         android:clipToPadding="false"
-        android:paddingBottom="240dp"
-        app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
-        app:layout_constraintTop_toTopOf="parent">
+        android:paddingBottom="20dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottom_navigation">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="#F4F6FC"
             android:padding="20dp">
 
-            <!-- Header -->
+            <!-- HEADER -->
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="115dp"
                 android:orientation="horizontal"
                 android:gravity="center_vertical"
                 android:background="@drawable/bg_header"
@@ -42,7 +42,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="STIvent"
-                        android:textColor="@color/white"
+                        android:textColor="#FFFFFF"
                         android:textSize="28sp"
                         android:textStyle="bold" />
 
@@ -65,22 +65,24 @@
                     android:insetBottom="0dp"
                     android:paddingStart="12dp"
                     android:paddingEnd="12dp"
-                    android:backgroundTint="@color/white"
+                    android:backgroundTint="#FFFFFF"
                     android:text="Admin"
-                    android:textColor="@color/navy_blue"
+                    android:textColor="#173B70"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
             </LinearLayout>
 
+            <!-- WELCOME -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Welcome to STIvent!"
                 android:textSize="20sp"
+                android:textColor="#444444"
                 android:layout_marginTop="30dp" />
 
-            <!-- Upcoming Events Summary -->
+            <!-- TOTAL EVENTS CARD -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -88,7 +90,7 @@
                 android:gravity="center_vertical"
                 android:background="@drawable/rounded_card"
                 android:elevation="3dp"
-                android:padding="10dp"
+                android:padding="12dp"
                 android:layout_marginTop="10dp">
 
                 <TextView
@@ -112,9 +114,10 @@
                         android:textColor="#173B70" />
 
                     <TextView
+                        android:id="@+id/txtTotalEvents"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="5"
+                        android:text="0"
                         android:textSize="20sp"
                         android:textStyle="bold"
                         android:textColor="#173B70" />
@@ -122,23 +125,24 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Total upcoming events"
-                        android:textSize="15sp"
+                        android:text="Total events in system"
+                        android:textSize="14sp"
                         android:textColor="#555555" />
 
                 </LinearLayout>
 
             </LinearLayout>
 
-            <!-- Featured Events -->
+            <!-- FEATURED EVENTS TITLE -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Featured Events"
                 android:textSize="24sp"
-                android:textColor="@color/navy_blue"
+                android:textColor="#173B70"
                 android:layout_marginTop="35dp" />
 
+            <!-- FEATURED EVENT CARD -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -148,46 +152,71 @@
                 android:layout_marginTop="12dp"
                 android:elevation="3dp">
 
+                <!-- Event Name -->
                 <TextView
+                    android:id="@+id/txtFeaturedName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Student Orientation"
+                    android:text="Event Name"
                     android:textSize="20sp"
                     android:textStyle="bold"
                     android:textColor="#173B70" />
 
+                <!-- Event Category -->
                 <TextView
+                    android:id="@+id/txtFeaturedCategory"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="📅 November 20, 2026"
-                    android:textSize="15sp"
-                    android:layout_marginTop="12dp" />
+                    android:text="Category"
+                    android:textSize="14sp"
+                    android:textColor="#555555"
+                    android:layout_marginTop="6dp" />
 
+                <!-- Event Date -->
                 <TextView
+                    android:id="@+id/txtFeaturedDate"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="📍 School Auditorium"
+                    android:text="📅 Event Date"
                     android:textSize="15sp"
-                    android:layout_marginTop="8dp" />
+                    android:layout_marginTop="10dp" />
 
+                <!-- Event Location -->
                 <TextView
+                    android:id="@+id/txtFeaturedLocation"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Get ready for a new chapter at STI!"
+                    android:text="📍 Event Location"
                     android:textSize="15sp"
-                    android:layout_marginTop="12dp" />
+                    android:layout_marginTop="6dp" />
 
+                <!-- Event Time -->
                 <TextView
+                    android:id="@+id/txtFeaturedTime"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🕒 Event Time"
+                    android:textSize="15sp"
+                    android:layout_marginTop="6dp" />
+
+                <!-- View Event Details -->
+                <TextView
+                    android:id="@+id/btnFeaturedDetails"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="View Event Details →"
                     android:textColor="#174EA6"
                     android:textStyle="bold"
-                    android:layout_marginTop="12dp" />
+                    android:textSize="14sp"
+                    android:layout_marginTop="14dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp" />
 
             </LinearLayout>
 
-            <!-- Upcoming Activities -->
+            <!-- UPCOMING ACTIVITIES TITLE -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -197,7 +226,9 @@
                 android:textColor="#173B70"
                 android:layout_marginTop="25dp" />
 
+            <!-- UPCOMING ACTIVITY 1 -->
             <LinearLayout
+                android:id="@+id/cardUpcoming1"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -223,16 +254,18 @@
                     android:layout_marginStart="12dp">
 
                     <TextView
+                        android:id="@+id/txtUpcomingName1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Academic Seminar"
+                        android:text="Upcoming Event 1"
                         android:textStyle="bold"
                         android:textSize="16sp" />
 
                     <TextView
+                        android:id="@+id/txtUpcomingDate1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="November 25 · Academic"
+                        android:text="Event Date · Category"
                         android:textSize="13sp"
                         android:textColor="#666666" />
 
@@ -247,7 +280,9 @@
 
             </LinearLayout>
 
+            <!-- UPCOMING ACTIVITY 2 -->
             <LinearLayout
+                android:id="@+id/cardUpcoming2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -273,16 +308,18 @@
                     android:layout_marginStart="12dp">
 
                     <TextView
+                        android:id="@+id/txtUpcomingName2"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Sports Festival"
+                        android:text="Upcoming Event 2"
                         android:textStyle="bold"
                         android:textSize="16sp" />
 
                     <TextView
+                        android:id="@+id/txtUpcomingDate2"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="December 2 · Sports"
+                        android:text="Event Date · Category"
                         android:textSize="13sp"
                         android:textColor="#666666" />
 
@@ -301,12 +338,12 @@
 
     </ScrollView>
 
-    <!-- Bottom Navigation -->
+    <!-- BOTTOM NAVIGATION -->
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottom_navigation"
         android:layout_width="match_parent"
         android:layout_height="120dp"
-        android:background="@color/navy_blue"
+        android:background="#102D5C"
         app:elevation="8dp"
         app:itemActiveIndicatorStyle="@null"
         app:itemIconTint="@color/bg_bottom_nav"

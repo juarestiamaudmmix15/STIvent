@@ -1,5 +1,5 @@
-
 package com.example.stivent;
+
 import java.util.ArrayList;
 public class Event {
 
