@@ -1,0 +1,142 @@
+<html>
+<head>
+<title>activity_admin.xml</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #d5b778;}
+.s1 { color: #bcbec4;}
+.s2 { color: #6aab73;}
+.s3 { color: #bcbec4;}
+.s4 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+activity_admin.xml</font>
+</center></td></tr></table>
+<pre><span class="s0">&lt;?</span><span class="s1">xml version</span><span class="s2">=&quot;1.0&quot; </span><span class="s1">encoding</span><span class="s2">=&quot;utf-8&quot;</span><span class="s0">?&gt;</span>
+<span class="s0">&lt;androidx.core.widget.NestedScrollView</span>
+    <span class="s1">xmlns:android</span><span class="s2">=&quot;http://schemas.android.com/apk/res/android&quot;</span>
+    <span class="s1">xmlns:app</span><span class="s2">=&quot;http://schemas.android.com/apk/res-auto&quot;</span>
+    <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+    <span class="s1">android:layout_height</span><span class="s2">=&quot;match_parent&quot;</span>
+    <span class="s1">android:background</span><span class="s2">=&quot;@color/background_light&quot;</span>
+    <span class="s1">android:fillViewport</span><span class="s2">=&quot;true&quot;</span><span class="s0">&gt;</span>
+
+    <span class="s0">&lt;LinearLayout</span>
+        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+        <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s4">&lt;!-- Header --&gt;</span>
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:background</span><span class="s2">=&quot;@drawable/bg_header&quot;</span>
+            <span class="s1">android:elevation</span><span class="s2">=&quot;4dp&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:padding</span><span class="s2">=&quot;16dp&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;LinearLayout</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:gravity</span><span class="s2">=&quot;center_vertical&quot;</span>
+                <span class="s1">android:orientation</span><span class="s2">=&quot;horizontal&quot;</span><span class="s0">&gt;</span>
+
+                <span class="s0">&lt;Button</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/btnBackAdmin&quot;</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;40dp&quot;</span>
+                    <span class="s1">android:minWidth</span><span class="s2">=&quot;0dp&quot;</span>
+                    <span class="s1">android:minHeight</span><span class="s2">=&quot;0dp&quot;</span>
+                    <span class="s1">android:insetTop</span><span class="s2">=&quot;0dp&quot;</span>
+                    <span class="s1">android:insetBottom</span><span class="s2">=&quot;0dp&quot;</span>
+                    <span class="s1">android:paddingStart</span><span class="s2">=&quot;12dp&quot;</span>
+                    <span class="s1">android:paddingEnd</span><span class="s2">=&quot;12dp&quot;</span>
+                    <span class="s1">android:backgroundTint</span><span class="s2">=&quot;@color/white&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;← Back&quot;</span>
+                    <span class="s1">android:textColor</span><span class="s2">=&quot;@color/navy_blue&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot;</span>
+                    <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+
+                <span class="s0">&lt;View</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;0dp&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;0dp&quot;</span>
+                    <span class="s1">android:layout_weight</span><span class="s2">=&quot;1&quot; </span><span class="s0">/&gt;</span>
+
+                <span class="s0">&lt;Button</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/btnLogout&quot;</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;40dp&quot;</span>
+                    <span class="s1">android:minWidth</span><span class="s2">=&quot;0dp&quot;</span>
+                    <span class="s1">android:minHeight</span><span class="s2">=&quot;0dp&quot;</span>
+                    <span class="s1">android:insetTop</span><span class="s2">=&quot;0dp&quot;</span>
+                    <span class="s1">android:insetBottom</span><span class="s2">=&quot;0dp&quot;</span>
+                    <span class="s1">android:paddingStart</span><span class="s2">=&quot;12dp&quot;</span>
+                    <span class="s1">android:paddingEnd</span><span class="s2">=&quot;12dp&quot;</span>
+                    <span class="s1">android:backgroundTint</span><span class="s2">=&quot;@color/white&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;Log Out&quot;</span>
+                    <span class="s1">android:textColor</span><span class="s2">=&quot;@color/navy_blue&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot;</span>
+                    <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+            <span class="s0">&lt;/LinearLayout&gt;</span>
+
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:id</span><span class="s2">=&quot;@+id/txtAdminHeader&quot;</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;20dp&quot;</span>
+                <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;10dp&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Admin Dashboard&quot;</span>
+                <span class="s1">android:textColor</span><span class="s2">=&quot;@color/white&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;26sp&quot;</span>
+                <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:id</span><span class="s2">=&quot;@+id/txtAdminSubtitle&quot;</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;20dp&quot;</span>
+                <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;6dp&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Manage the events displayed in STIvent.&quot;</span>
+                <span class="s1">android:textColor</span><span class="s2">=&quot;@color/white&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;14sp&quot; </span><span class="s0">/&gt;</span>
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+        <span class="s0">&lt;Button</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/btnAddEvent&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;52dp&quot;</span>
+            <span class="s1">android:layout_margin</span><span class="s2">=&quot;20dp&quot;</span>
+            <span class="s1">android:backgroundTint</span><span class="s2">=&quot;@color/navy_blue&quot;</span>
+            <span class="s1">android:text</span><span class="s2">=&quot; +  Add Event&quot;</span>
+            <span class="s1">android:textColor</span><span class="s2">=&quot;@color/white&quot;</span>
+            <span class="s1">android:textSize</span><span class="s2">=&quot;15sp&quot;</span>
+            <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+
+        <span class="s0">&lt;TextView</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/txtEventListHeader&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;20dp&quot;</span>
+            <span class="s1">android:text</span><span class="s2">=&quot;Existing Events&quot;</span>
+            <span class="s1">android:textColor</span><span class="s2">=&quot;@color/text_primary&quot;</span>
+            <span class="s1">android:textSize</span><span class="s2">=&quot;18sp&quot;</span>
+            <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+
+        <span class="s0">&lt;androidx.recyclerview.widget.RecyclerView</span>
+            <span class="s1">android:id</span><span class="s2">=&quot;@+id/recyclerAdminEvents&quot;</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;20dp&quot;</span>
+            <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;12dp&quot;</span>
+            <span class="s1">android:layout_marginEnd</span><span class="s2">=&quot;20dp&quot;</span>
+            <span class="s1">android:layout_marginBottom</span><span class="s2">=&quot;16dp&quot;</span>
+            <span class="s1">android:nestedScrollingEnabled</span><span class="s2">=&quot;false&quot;</span>
+            <span class="s1">android:overScrollMode</span><span class="s2">=&quot;never&quot; </span><span class="s0">/&gt;</span>
+    <span class="s0">&lt;/LinearLayout&gt;</span>
+<span class="s0">&lt;/androidx.core.widget.NestedScrollView&gt;</span></pre>
+</body>
+</html>

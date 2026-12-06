@@ -1,0 +1,109 @@
+<html>
+<head>
+<title>activity_about.xml</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #d5b778;}
+.s1 { color: #bcbec4;}
+.s2 { color: #6aab73;}
+.s3 { color: #bcbec4;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+activity_about.xml</font>
+</center></td></tr></table>
+<pre><span class="s0">&lt;?</span><span class="s1">xml version</span><span class="s2">=&quot;1.0&quot; </span><span class="s1">encoding</span><span class="s2">=&quot;utf-8&quot;</span><span class="s0">?&gt;</span>
+<span class="s0">&lt;androidx.constraintlayout.widget.ConstraintLayout</span>
+    <span class="s1">xmlns:android</span><span class="s2">=&quot;http://schemas.android.com/apk/res/android&quot;</span>
+    <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+    <span class="s1">android:layout_height</span><span class="s2">=&quot;match_parent&quot;</span>
+    <span class="s1">xmlns:app</span><span class="s2">=&quot;http://schemas.android.com/apk/res-auto&quot;</span>
+    <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+    <span class="s1">android:background</span><span class="s2">=&quot;@color/background_light&quot;</span><span class="s0">&gt;</span>
+
+    <span class="s0">&lt;ScrollView</span>
+    <span class="s1">android:layout_width</span><span class="s2">=&quot;0dp&quot;</span>
+    <span class="s1">android:layout_height</span><span class="s2">=&quot;0dp&quot;</span>
+    <span class="s1">android:fillViewport</span><span class="s2">=&quot;true&quot;</span>
+    <span class="s1">app:layout_constraintTop_toTopOf</span><span class="s2">=&quot;parent&quot;</span>
+    <span class="s1">app:layout_constraintBottom_toTopOf</span><span class="s2">=&quot;@id/bottom_navigation&quot;</span>
+    <span class="s1">app:layout_constraintStart_toStartOf</span><span class="s2">=&quot;parent&quot;</span>
+    <span class="s1">app:layout_constraintEnd_toEndOf</span><span class="s2">=&quot;parent&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:padding</span><span class="s2">=&quot;22dp&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;About STIvent&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;28sp&quot;</span>
+                <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot;</span>
+                <span class="s1">android:textColor</span><span class="s2">=&quot;@color/navy_blue&quot;</span>
+                <span class="s1">android:layout_marginBottom</span><span class="s2">=&quot;20dp&quot;</span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Student and Faculty Event Management System&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;18sp&quot;</span>
+                <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot;</span>
+                <span class="s1">android:textColor</span><span class="s2">=&quot;@color/text_primary&quot;</span>
+                <span class="s1">android:layout_marginBottom</span><span class="s2">=&quot;12dp&quot;</span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;STIvent is designed to help students and faculty members stay informed about school events, activities, and announcements.&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;15sp&quot;</span>
+                <span class="s1">android:textColor</span><span class="s2">=&quot;@color/text_secondary&quot;</span>
+                <span class="s1">android:lineSpacingExtra</span><span class="s2">=&quot;5dp&quot;</span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Our Purpose&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;20sp&quot;</span>
+                <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot;</span>
+                <span class="s1">android:textColor</span><span class="s2">=&quot;@color/navy_blue&quot;</span>
+                <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;28dp&quot;</span>
+                <span class="s1">android:layout_marginBottom</span><span class="s2">=&quot;10dp&quot;</span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;To provide a convenient way for the STI community to view and keep track of upcoming school activities and important event updates.&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;15sp&quot;</span>
+                <span class="s1">android:textColor</span><span class="s2">=&quot;@color/text_secondary&quot;</span>
+                <span class="s1">android:lineSpacingExtra</span><span class="s2">=&quot;5dp&quot;</span><span class="s0">/&gt;</span>
+
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+    <span class="s0">&lt;/ScrollView&gt;</span>
+
+    <span class="s0">&lt;com.google.android.material.bottomnavigation.BottomNavigationView</span>
+
+        <span class="s1">android:id</span><span class="s2">=&quot;@+id/bottom_navigation&quot;</span>
+        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+        <span class="s1">android:background</span><span class="s2">=&quot;@color/navy_blue&quot;</span>
+        <span class="s1">app:elevation</span><span class="s2">=&quot;8dp&quot;</span>
+        <span class="s1">app:itemActiveIndicatorStyle</span><span class="s2">=&quot;@null&quot;</span>
+        <span class="s1">app:itemIconTint</span><span class="s2">=&quot;@color/bg_bottom_nav&quot;</span>
+        <span class="s1">app:itemTextColor</span><span class="s2">=&quot;@color/bg_bottom_nav&quot;</span>
+        <span class="s1">app:labelVisibilityMode</span><span class="s2">=&quot;labeled&quot;</span>
+        <span class="s1">app:layout_constraintBottom_toBottomOf</span><span class="s2">=&quot;parent&quot;</span>
+        <span class="s1">app:layout_constraintEnd_toEndOf</span><span class="s2">=&quot;parent&quot;</span>
+        <span class="s1">app:layout_constraintStart_toStartOf</span><span class="s2">=&quot;parent&quot;</span>
+        <span class="s1">app:menu</span><span class="s2">=&quot;@menu/bottom_navigation&quot;</span><span class="s0">/&gt;</span>
+
+<span class="s0">&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;</span>
+
+</pre>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<html>
+<head>
+<title>activity_main.xml</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #d5b778;}
+.s1 { color: #bcbec4;}
+.s2 { color: #6aab73;}
+.s3 { color: #bcbec4;}
+.s4 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+activity_main.xml</font>
+</center></td></tr></table>
+<pre><span class="s0">&lt;?</span><span class="s1">xml version</span><span class="s2">=&quot;1.0&quot; </span><span class="s1">encoding</span><span class="s2">=&quot;utf-8&quot;</span><span class="s0">?&gt;</span>
+
+<span class="s0">&lt;androidx.constraintlayout.widget.ConstraintLayout</span>
+    <span class="s1">xmlns:android</span><span class="s2">=&quot;http://schemas.android.com/apk/res/android&quot;</span>
+    <span class="s1">xmlns:app</span><span class="s2">=&quot;http://schemas.android.com/apk/res-auto&quot;</span>
+    <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+    <span class="s1">android:layout_height</span><span class="s2">=&quot;match_parent&quot;</span>
+    <span class="s1">android:background</span><span class="s2">=&quot;#F4F6FC&quot;</span><span class="s0">&gt;</span>
+
+    <span class="s0">&lt;ScrollView</span>
+        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+        <span class="s1">android:layout_height</span><span class="s2">=&quot;0dp&quot;</span>
+        <span class="s1">android:fillViewport</span><span class="s2">=&quot;false&quot;</span>
+        <span class="s1">android:clipToPadding</span><span class="s2">=&quot;false&quot;</span>
+        <span class="s1">android:paddingBottom</span><span class="s2">=&quot;20dp&quot;</span>
+        <span class="s1">app:layout_constraintTop_toTopOf</span><span class="s2">=&quot;parent&quot;</span>
+        <span class="s1">app:layout_constraintBottom_toTopOf</span><span class="s2">=&quot;@id/bottom_navigation&quot;</span><span class="s0">&gt;</span>
+
+        <span class="s0">&lt;LinearLayout</span>
+            <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+            <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+            <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+            <span class="s1">android:padding</span><span class="s2">=&quot;20dp&quot;</span><span class="s0">&gt;</span>
+
+            <span class="s4">&lt;!-- HEADER --&gt;</span>
+            <span class="s0">&lt;LinearLayout</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;115dp&quot;</span>
+                <span class="s1">android:orientation</span><span class="s2">=&quot;horizontal&quot;</span>
+                <span class="s1">android:gravity</span><span class="s2">=&quot;center_vertical&quot;</span>
+                <span class="s1">android:background</span><span class="s2">=&quot;@drawable/bg_header&quot;</span>
+                <span class="s1">android:padding</span><span class="s2">=&quot;16dp&quot;</span>
+                <span class="s1">android:elevation</span><span class="s2">=&quot;4dp&quot;</span><span class="s0">&gt;</span>
+
+                <span class="s0">&lt;LinearLayout</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;0dp&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_weight</span><span class="s2">=&quot;1&quot;</span>
+                    <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span><span class="s0">&gt;</span>
+
+                    <span class="s0">&lt;TextView</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:text</span><span class="s2">=&quot;STIvent&quot;</span>
+                        <span class="s1">android:textColor</span><span class="s2">=&quot;#FFFFFF&quot;</span>
+                        <span class="s1">android:textSize</span><span class="s2">=&quot;28sp&quot;</span>
+                        <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+
+                    <span class="s0">&lt;TextView</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:text</span><span class="s2">=&quot;Student and Faculty Event Management System&quot;</span>
+                        <span class="s1">android:textColor</span><span class="s2">=&quot;#DCE6F7&quot;</span>
+                        <span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot; </span><span class="s0">/&gt;</span>
+
+                <span class="s0">&lt;/LinearLayout&gt;</span>
+
+                <span class="s0">&lt;Button</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/btnAdminLogin&quot;</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;40dp&quot;</span>
+                    <span class="s1">android:minWidth</span><span class="s2">=&quot;0dp&quot;</span>
+                    <span class="s1">android:minHeight</span><span class="s2">=&quot;0dp&quot;</span>
+                    <span class="s1">android:insetTop</span><span class="s2">=&quot;0dp&quot;</span>
+                    <span class="s1">android:insetBottom</span><span class="s2">=&quot;0dp&quot;</span>
+                    <span class="s1">android:paddingStart</span><span class="s2">=&quot;12dp&quot;</span>
+                    <span class="s1">android:paddingEnd</span><span class="s2">=&quot;12dp&quot;</span>
+                    <span class="s1">android:backgroundTint</span><span class="s2">=&quot;#FFFFFF&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;Admin&quot;</span>
+                    <span class="s1">android:textColor</span><span class="s2">=&quot;#173B70&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;12sp&quot;</span>
+                    <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;/LinearLayout&gt;</span>
+
+            <span class="s4">&lt;!-- WELCOME --&gt;</span>
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Welcome to STIvent!&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;20sp&quot;</span>
+                <span class="s1">android:textColor</span><span class="s2">=&quot;#444444&quot;</span>
+                <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;30dp&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s4">&lt;!-- TOTAL EVENTS CARD --&gt;</span>
+            <span class="s0">&lt;LinearLayout</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:orientation</span><span class="s2">=&quot;horizontal&quot;</span>
+                <span class="s1">android:gravity</span><span class="s2">=&quot;center_vertical&quot;</span>
+                <span class="s1">android:background</span><span class="s2">=&quot;@drawable/rounded_card&quot;</span>
+                <span class="s1">android:elevation</span><span class="s2">=&quot;3dp&quot;</span>
+                <span class="s1">android:padding</span><span class="s2">=&quot;12dp&quot;</span>
+                <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;10dp&quot;</span><span class="s0">&gt;</span>
+
+                <span class="s0">&lt;TextView</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;📅&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;25sp&quot;</span>
+                    <span class="s1">android:layout_marginEnd</span><span class="s2">=&quot;20dp&quot; </span><span class="s0">/&gt;</span>
+
+                <span class="s0">&lt;LinearLayout</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span><span class="s0">&gt;</span>
+
+                    <span class="s0">&lt;TextView</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:text</span><span class="s2">=&quot;Upcoming Events&quot;</span>
+                        <span class="s1">android:textSize</span><span class="s2">=&quot;15sp&quot;</span>
+                        <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot;</span>
+                        <span class="s1">android:textColor</span><span class="s2">=&quot;#173B70&quot; </span><span class="s0">/&gt;</span>
+
+                    <span class="s0">&lt;TextView</span>
+                        <span class="s1">android:id</span><span class="s2">=&quot;@+id/txtTotalEvents&quot;</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:text</span><span class="s2">=&quot;0&quot;</span>
+                        <span class="s1">android:textSize</span><span class="s2">=&quot;20sp&quot;</span>
+                        <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot;</span>
+                        <span class="s1">android:textColor</span><span class="s2">=&quot;#173B70&quot; </span><span class="s0">/&gt;</span>
+
+                    <span class="s0">&lt;TextView</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:text</span><span class="s2">=&quot;Total events in system&quot;</span>
+                        <span class="s1">android:textSize</span><span class="s2">=&quot;14sp&quot;</span>
+                        <span class="s1">android:textColor</span><span class="s2">=&quot;#555555&quot; </span><span class="s0">/&gt;</span>
+
+                <span class="s0">&lt;/LinearLayout&gt;</span>
+
+            <span class="s0">&lt;/LinearLayout&gt;</span>
+
+            <span class="s4">&lt;!-- FEATURED EVENTS TITLE --&gt;</span>
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Featured Events&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;24sp&quot;</span>
+                <span class="s1">android:textColor</span><span class="s2">=&quot;#173B70&quot;</span>
+                <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;35dp&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s4">&lt;!-- FEATURED EVENT CARD --&gt;</span>
+            <span class="s0">&lt;LinearLayout</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+                <span class="s1">android:background</span><span class="s2">=&quot;@drawable/rounded_card&quot;</span>
+                <span class="s1">android:padding</span><span class="s2">=&quot;18dp&quot;</span>
+                <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;12dp&quot;</span>
+                <span class="s1">android:elevation</span><span class="s2">=&quot;3dp&quot;</span><span class="s0">&gt;</span>
+
+                <span class="s4">&lt;!-- Event Name --&gt;</span>
+                <span class="s0">&lt;TextView</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/txtFeaturedName&quot;</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;Event Name&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;20sp&quot;</span>
+                    <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot;</span>
+                    <span class="s1">android:textColor</span><span class="s2">=&quot;#173B70&quot; </span><span class="s0">/&gt;</span>
+
+                <span class="s4">&lt;!-- Event Category --&gt;</span>
+                <span class="s0">&lt;TextView</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/txtFeaturedCategory&quot;</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;Category&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;14sp&quot;</span>
+                    <span class="s1">android:textColor</span><span class="s2">=&quot;#555555&quot;</span>
+                    <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;6dp&quot; </span><span class="s0">/&gt;</span>
+
+                <span class="s4">&lt;!-- Event Date --&gt;</span>
+                <span class="s0">&lt;TextView</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/txtFeaturedDate&quot;</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;📅 Event Date&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;15sp&quot;</span>
+                    <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;10dp&quot; </span><span class="s0">/&gt;</span>
+
+                <span class="s4">&lt;!-- Event Location --&gt;</span>
+                <span class="s0">&lt;TextView</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/txtFeaturedLocation&quot;</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;📍 Event Location&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;15sp&quot;</span>
+                    <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;6dp&quot; </span><span class="s0">/&gt;</span>
+
+                <span class="s4">&lt;!-- Event Time --&gt;</span>
+                <span class="s0">&lt;TextView</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/txtFeaturedTime&quot;</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;🕒 Event Time&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;15sp&quot;</span>
+                    <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;6dp&quot; </span><span class="s0">/&gt;</span>
+
+                <span class="s4">&lt;!-- View Event Details --&gt;</span>
+                <span class="s0">&lt;TextView</span>
+                    <span class="s1">android:id</span><span class="s2">=&quot;@+id/btnFeaturedDetails&quot;</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;View Event Details →&quot;</span>
+                    <span class="s1">android:textColor</span><span class="s2">=&quot;#174EA6&quot;</span>
+                    <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;14sp&quot;</span>
+                    <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;14dp&quot;</span>
+                    <span class="s1">android:clickable</span><span class="s2">=&quot;true&quot;</span>
+                    <span class="s1">android:focusable</span><span class="s2">=&quot;true&quot;</span>
+                    <span class="s1">android:paddingTop</span><span class="s2">=&quot;4dp&quot;</span>
+                    <span class="s1">android:paddingBottom</span><span class="s2">=&quot;4dp&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;/LinearLayout&gt;</span>
+
+            <span class="s4">&lt;!-- UPCOMING ACTIVITIES TITLE --&gt;</span>
+            <span class="s0">&lt;TextView</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:text</span><span class="s2">=&quot;Upcoming Activities&quot;</span>
+                <span class="s1">android:textSize</span><span class="s2">=&quot;22sp&quot;</span>
+                <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot;</span>
+                <span class="s1">android:textColor</span><span class="s2">=&quot;#173B70&quot;</span>
+                <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;25dp&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s4">&lt;!-- UPCOMING ACTIVITY 1 --&gt;</span>
+            <span class="s0">&lt;LinearLayout</span>
+                <span class="s1">android:id</span><span class="s2">=&quot;@+id/cardUpcoming1&quot;</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:orientation</span><span class="s2">=&quot;horizontal&quot;</span>
+                <span class="s1">android:gravity</span><span class="s2">=&quot;center_vertical&quot;</span>
+                <span class="s1">android:padding</span><span class="s2">=&quot;12dp&quot;</span>
+                <span class="s1">android:background</span><span class="s2">=&quot;@drawable/rounded_card&quot;</span>
+                <span class="s1">android:elevation</span><span class="s2">=&quot;2dp&quot;</span>
+                <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;12dp&quot;</span><span class="s0">&gt;</span>
+
+                <span class="s0">&lt;TextView</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;45dp&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;45dp&quot;</span>
+                    <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;🎓&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;24sp&quot;</span>
+                    <span class="s1">android:background</span><span class="s2">=&quot;#E9E2FF&quot; </span><span class="s0">/&gt;</span>
+
+                <span class="s0">&lt;LinearLayout</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;0dp&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_weight</span><span class="s2">=&quot;1&quot;</span>
+                    <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+                    <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;12dp&quot;</span><span class="s0">&gt;</span>
+
+                    <span class="s0">&lt;TextView</span>
+                        <span class="s1">android:id</span><span class="s2">=&quot;@+id/txtUpcomingName1&quot;</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:text</span><span class="s2">=&quot;Upcoming Event 1&quot;</span>
+                        <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot;</span>
+                        <span class="s1">android:textSize</span><span class="s2">=&quot;16sp&quot; </span><span class="s0">/&gt;</span>
+
+                    <span class="s0">&lt;TextView</span>
+                        <span class="s1">android:id</span><span class="s2">=&quot;@+id/txtUpcomingDate1&quot;</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:text</span><span class="s2">=&quot;Event Date · Category&quot;</span>
+                        <span class="s1">android:textSize</span><span class="s2">=&quot;13sp&quot;</span>
+                        <span class="s1">android:textColor</span><span class="s2">=&quot;#666666&quot; </span><span class="s0">/&gt;</span>
+
+                <span class="s0">&lt;/LinearLayout&gt;</span>
+
+                <span class="s0">&lt;TextView</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;›&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;28sp&quot;</span>
+                    <span class="s1">android:textColor</span><span class="s2">=&quot;#173B70&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;/LinearLayout&gt;</span>
+
+            <span class="s4">&lt;!-- UPCOMING ACTIVITY 2 --&gt;</span>
+            <span class="s0">&lt;LinearLayout</span>
+                <span class="s1">android:id</span><span class="s2">=&quot;@+id/cardUpcoming2&quot;</span>
+                <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+                <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                <span class="s1">android:orientation</span><span class="s2">=&quot;horizontal&quot;</span>
+                <span class="s1">android:gravity</span><span class="s2">=&quot;center_vertical&quot;</span>
+                <span class="s1">android:padding</span><span class="s2">=&quot;12dp&quot;</span>
+                <span class="s1">android:background</span><span class="s2">=&quot;@drawable/rounded_card&quot;</span>
+                <span class="s1">android:elevation</span><span class="s2">=&quot;2dp&quot;</span>
+                <span class="s1">android:layout_marginTop</span><span class="s2">=&quot;12dp&quot;</span><span class="s0">&gt;</span>
+
+                <span class="s0">&lt;TextView</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;45dp&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;45dp&quot;</span>
+                    <span class="s1">android:gravity</span><span class="s2">=&quot;center&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;🏆&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;24sp&quot;</span>
+                    <span class="s1">android:background</span><span class="s2">=&quot;#DDF5E4&quot; </span><span class="s0">/&gt;</span>
+
+                <span class="s0">&lt;LinearLayout</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;0dp&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_weight</span><span class="s2">=&quot;1&quot;</span>
+                    <span class="s1">android:orientation</span><span class="s2">=&quot;vertical&quot;</span>
+                    <span class="s1">android:layout_marginStart</span><span class="s2">=&quot;12dp&quot;</span><span class="s0">&gt;</span>
+
+                    <span class="s0">&lt;TextView</span>
+                        <span class="s1">android:id</span><span class="s2">=&quot;@+id/txtUpcomingName2&quot;</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:text</span><span class="s2">=&quot;Upcoming Event 2&quot;</span>
+                        <span class="s1">android:textStyle</span><span class="s2">=&quot;bold&quot;</span>
+                        <span class="s1">android:textSize</span><span class="s2">=&quot;16sp&quot; </span><span class="s0">/&gt;</span>
+
+                    <span class="s0">&lt;TextView</span>
+                        <span class="s1">android:id</span><span class="s2">=&quot;@+id/txtUpcomingDate2&quot;</span>
+                        <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                        <span class="s1">android:text</span><span class="s2">=&quot;Event Date · Category&quot;</span>
+                        <span class="s1">android:textSize</span><span class="s2">=&quot;13sp&quot;</span>
+                        <span class="s1">android:textColor</span><span class="s2">=&quot;#666666&quot; </span><span class="s0">/&gt;</span>
+
+                <span class="s0">&lt;/LinearLayout&gt;</span>
+
+                <span class="s0">&lt;TextView</span>
+                    <span class="s1">android:layout_width</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:layout_height</span><span class="s2">=&quot;wrap_content&quot;</span>
+                    <span class="s1">android:text</span><span class="s2">=&quot;›&quot;</span>
+                    <span class="s1">android:textSize</span><span class="s2">=&quot;28sp&quot;</span>
+                    <span class="s1">android:textColor</span><span class="s2">=&quot;#173B70&quot; </span><span class="s0">/&gt;</span>
+
+            <span class="s0">&lt;/LinearLayout&gt;</span>
+
+        <span class="s0">&lt;/LinearLayout&gt;</span>
+
+    <span class="s0">&lt;/ScrollView&gt;</span>
+
+    <span class="s4">&lt;!-- BOTTOM NAVIGATION --&gt;</span>
+    <span class="s0">&lt;com.google.android.material.bottomnavigation.BottomNavigationView</span>
+        <span class="s1">android:id</span><span class="s2">=&quot;@+id/bottom_navigation&quot;</span>
+        <span class="s1">android:layout_width</span><span class="s2">=&quot;match_parent&quot;</span>
+        <span class="s1">android:layout_height</span><span class="s2">=&quot;120dp&quot;</span>
+        <span class="s1">android:background</span><span class="s2">=&quot;#102D5C&quot;</span>
+        <span class="s1">app:elevation</span><span class="s2">=&quot;8dp&quot;</span>
+        <span class="s1">app:itemActiveIndicatorStyle</span><span class="s2">=&quot;@null&quot;</span>
+        <span class="s1">app:itemIconTint</span><span class="s2">=&quot;@color/bg_bottom_nav&quot;</span>
+        <span class="s1">app:itemTextColor</span><span class="s2">=&quot;@color/bg_bottom_nav&quot;</span>
+        <span class="s1">app:labelVisibilityMode</span><span class="s2">=&quot;labeled&quot;</span>
+        <span class="s1">app:layout_constraintBottom_toBottomOf</span><span class="s2">=&quot;parent&quot;</span>
+        <span class="s1">app:layout_constraintEnd_toEndOf</span><span class="s2">=&quot;parent&quot;</span>
+        <span class="s1">app:layout_constraintStart_toStartOf</span><span class="s2">=&quot;parent&quot;</span>
+        <span class="s1">app:menu</span><span class="s2">=&quot;@menu/bottom_navigation&quot; </span><span class="s0">/&gt;</span>
+
+<span class="s0">&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;</span>
+</pre>
+</body>
+</html>
